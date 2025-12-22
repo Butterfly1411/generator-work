@@ -1,97 +1,225 @@
-# Next.js
+# Landing Page Generator
 
-A modern Next.js 14 application built with TypeScript and Tailwind CSS.
+A production-ready Next.js application for creating stunning landing pages with AI-powered tools.
 
 ## 🚀 Features
 
-- **Next.js 14** - Latest version with improved performance and features
-- **React 18** - Latest React version with enhanced capabilities
-- **Tailwind CSS** - Utility-first CSS framework for rapid UI development
+- ✨ AI-powered landing page generation
+- 🎨 Professional templates and customization
+- 📊 Analytics and SEO optimization
+- 🔒 Production-ready security measures
+- ⚡ Performance optimized
+- 📱 Fully responsive design
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 14.2.0
+- **Language**: TypeScript
+- **Styling**: Tailwind CSS v3.x
+- **UI Components**: Custom components with Heroicons
+- **Charts**: Chart.js & Recharts
+- **State Management**: Zustand
+- **Build Tools**: SWC Compiler
 
 ## 📋 Prerequisites
 
-- Node.js (v14.x or higher)
-- npm or yarn
+- Node.js 18.x or higher
+- npm or yarn package manager
 
+## 🔧 Installation
 
-## 🛠️ Installation
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd landing-page-generator
+```
 
-1. Install dependencies:
-  ```bash
-  npm install
-  # or
-  yarn install
-  ```
+2. Install dependencies:
+```bash
+npm install
+```
 
-2. Start the development server:
-  ```bash
-  npm run dev
-  # or
-  yarn dev
-  ```
-3. Open [http://localhost:4028](http://localhost:4028) with your browser to see the result.
+3. Set up environment variables:
+```bash
+cp .env.example .env.local
+```
 
-## 📁 Project Structure
+4. Configure your environment variables in `.env.local`:
+   - Add your API keys for optional integrations
+   - Set production URL for deployment
+   - Configure feature flags as needed
+
+## 🚀 Development
+
+Start the development server:
+```bash
+npm run dev
+```
+
+The application will be available at `http://localhost:4028`
+
+## 🏗️ Building for Production
+
+1. Run type checking:
+```bash
+npm run type-check
+```
+
+2. Lint the code:
+```bash
+npm run lint
+```
+
+3. Build the application:
+```bash
+npm run build
+```
+
+4. Start the production server:
+```bash
+npm run serve
+```
+
+## 📦 Project Structure
 
 ```
-nextjs-js-tailwind/
-├── public/             # Static assets
+landing-page-generator/
+├── public/              # Static assets
 ├── src/
-│   ├── app/            # App router components
-│   │   ├── layout.tsx  # Root layout component
-│   │   └── page.tsx    # Main page component
-│   ├── components/     # Reusable UI components
-│   ├── styles/         # Global styles and Tailwind configuration
-├── next.config.mjs     # Next.js configuration
-├── package.json        # Project dependencies and scripts
-├── postcss.config.js   # PostCSS configuration
-└── tailwind.config.js  # Tailwind CSS configuration
-
+│   ├── app/            # Next.js app directory
+│   │   ├── landing-page-builder/  # Main builder interface
+│   │   ├── professional-tools/    # Professional features
+│   │   └── ...         # Other routes
+│   ├── components/     # Reusable components
+│   │   ├── ui/        # UI components
+│   │   └── common/    # Common components
+│   ├── styles/        # Global styles
+│   └── utils/         # Utility functions
+├── .env.example       # Environment variables template
+├── next.config.mjs    # Next.js configuration
+├── tailwind.config.js # Tailwind CSS configuration
+└── tsconfig.json      # TypeScript configuration
 ```
 
-## 🧩 Page Editing
+## 🔒 Production Checklist
 
-You can start editing the page by modifying `src/app/page.tsx`. The page auto-updates as you edit the file.
+- [x] Security headers configured
+- [x] Rate limiting implemented
+- [x] Error boundaries added
+- [x] Performance monitoring
+- [x] Environment validation
+- [x] SEO optimization
+- [x] PWA manifest
+- [x] robots.txt configured
+- [ ] Environment variables set
+- [ ] Database configured (if using)
+- [ ] Analytics integrated (if using)
 
-## 🎨 Styling
+## 🌐 Environment Variables
 
-This project uses Tailwind CSS for styling with the following features:
-- Utility-first approach for rapid development
-- Custom theme configuration
-- Responsive design utilities
-- PostCSS and Autoprefixer integration
+### Required
+- `NODE_ENV` - Application environment (production/development)
+- `NEXT_PUBLIC_APP_NAME` - Application name
+- `NEXT_PUBLIC_APP_VERSION` - Application version
+- `NEXT_PUBLIC_APP_URL` - Production URL
 
-## 📦 Available Scripts
+### Optional Integrations
+- `NEXT_PUBLIC_SUPABASE_URL` - Supabase project URL
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` - Supabase anonymous key
+- `OPENAI_API_KEY` - OpenAI API key
+- `NEXT_PUBLIC_GOOGLE_ANALYTICS_ID` - Google Analytics ID
 
-- `npm run dev` - Start development server on port 4028
-- `npm run build` - Build the application for production
-- `npm run start` - Start the development server
-- `npm run serve` - Start the production server
-- `npm run lint` - Run ESLint to check code quality
-- `npm run lint:fix` - Fix ESLint issues automatically
-- `npm run format` - Format code with Prettier
+See `.env.example` for complete list.
 
-## 📱 Deployment
+## 🔐 Security Features
 
-Build the application for production:
+- Content Security Policy (CSP)
+- Security headers (HSTS, X-Frame-Options, etc.)
+- Rate limiting
+- Input validation
+- XSS protection
+- CSRF protection
 
-  ```bash
-  npm run build
-  ```
+## ⚡ Performance Optimizations
 
-## 📚 Learn More
+- Image optimization with Next.js Image
+- Code splitting and lazy loading
+- Bundle size optimization
+- Core Web Vitals monitoring
+- Server-side rendering
+- Static generation where possible
 
-To learn more about Next.js, take a look at the following resources:
+## 📊 Monitoring
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial
+- Performance metrics tracking
+- Error boundary with logging
+- Core Web Vitals measurement
+- Custom analytics integration
 
-You can check out the [Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🐛 Error Handling
 
-## 🙏 Acknowledgments
+The application includes comprehensive error handling:
+- Global error boundary
+- API error handling
+- Graceful degradation
+- User-friendly error messages
+- Error logging and reporting
 
-- Built with [Rocket.new](https://rocket.new)
-- Powered by Next.js and React
-- Styled with Tailwind CSS
+## 🤝 Contributing
 
-Built with ❤️ on Rocket.new
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run tests and linting
+5. Submit a pull request
+
+## 📄 License
+
+This project is licensed under the MIT License.
+
+## 🆘 Support
+
+For issues and questions:
+- Check the documentation
+- Review existing issues
+- Create a new issue with detailed description
+
+## 🎯 Deployment
+
+### Vercel (Recommended)
+```bash
+vercel deploy
+```
+
+### Docker
+```bash
+docker build -t landing-page-generator .
+docker run -p 3000:3000 landing-page-generator
+```
+
+### Manual Deployment
+1. Build the application
+2. Set environment variables
+3. Start the production server
+4. Configure reverse proxy (nginx/Apache)
+5. Set up SSL certificate
+
+## 📈 Performance Targets
+
+- Lighthouse Score: 90+
+- First Contentful Paint: < 1.8s
+- Time to Interactive: < 3.8s
+- Largest Contentful Paint: < 2.5s
+- Cumulative Layout Shift: < 0.1
+
+## 🔄 Updates
+
+Keep dependencies updated:
+```bash
+npm update
+npm audit fix
+```
+
+---
+
+Built with ❤️ using Next.js and TypeScript

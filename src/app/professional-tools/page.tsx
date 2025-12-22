@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Icon from '@/components/ui/AppIcon';
 import Header from '@/components/common/Header';
 
-type ToolCategory = 'seo' | 'analytics' | 'abtesting' | 'export' | 'performance' | 'domain' | 'premium';
+type ToolCategory = 'seo' | 'analytics' | 'abtesting' | 'export' | 'performance' | 'domain' | 'premium' | 'whitelabel' | 'collaboration' | 'versioncontrol' | 'integrations' | 'leadcapture' | 'testing' | 'monetization';
 
 interface Tool {
   id: string;
@@ -87,6 +87,75 @@ const ProfessionalToolsPage = () => {
       href: '/professional-tools/premium-features',
       badge: 'Enterprise',
       color: 'bg-pink-500'
+    },
+    {
+      id: '8',
+      name: 'White-Label Options',
+      description: 'Remove branding, customize logos, colors, and create fully branded experiences for clients',
+      category: 'whitelabel',
+      icon: 'PaintBrushIcon',
+      href: '/professional-tools/white-label',
+      badge: 'Enterprise',
+      color: 'bg-rose-500'
+    },
+    {
+      id: '9',
+      name: 'Team Collaboration',
+      description: 'Invite team members, manage permissions, real-time editing, and comments',
+      category: 'collaboration',
+      icon: 'UsersIcon',
+      href: '/professional-tools/team-collaboration',
+      badge: 'Pro',
+      color: 'bg-cyan-500'
+    },
+    {
+      id: '10',
+      name: 'Version Control',
+      description: 'Track changes, create restore points, compare versions, and rollback to previous states',
+      category: 'versioncontrol',
+      icon: 'ClockIcon',
+      href: '/professional-tools/version-control',
+      badge: 'Pro',
+      color: 'bg-emerald-500'
+    },
+    {
+      id: '11',
+      name: 'Custom Integrations',
+      description: 'Connect with Zapier, Webhooks, REST APIs, and custom third-party services',
+      category: 'integrations',
+      icon: 'PuzzlePieceIcon',
+      href: '/professional-tools/custom-integrations',
+      badge: 'Enterprise',
+      color: 'bg-violet-500'
+    },
+    {
+      id: '12',
+      name: 'Lead Capture',
+      description: 'Create advanced forms, popup builders, exit-intent modals, and CRM integrations',
+      category: 'leadcapture',
+      icon: 'UserPlusIcon',
+      href: '/professional-tools/lead-capture',
+      color: 'bg-amber-500'
+    },
+    {
+      id: '13',
+      name: 'Automated Testing',
+      description: 'Run automated tests, cross-browser compatibility checks, and performance audits',
+      category: 'testing',
+      icon: 'CheckCircleIcon',
+      href: '/professional-tools/automated-testing',
+      badge: 'Pro',
+      color: 'bg-teal-500'
+    },
+    {
+      id: '14',
+      name: 'Advanced Monetization',
+      description: 'Stripe integration, subscription management, payment gateways, and revenue analytics',
+      category: 'monetization',
+      icon: 'CurrencyDollarIcon',
+      href: '/professional-tools/advanced-monetization',
+      badge: 'Enterprise',
+      color: 'bg-lime-500'
     }
   ];
 
@@ -98,7 +167,14 @@ const ProfessionalToolsPage = () => {
     { id: 'export', name: 'Export', icon: 'ArrowDownTrayIcon' },
     { id: 'performance', name: 'Performance', icon: 'BoltIcon' },
     { id: 'domain', name: 'Domain', icon: 'GlobeAltIcon' },
-    { id: 'premium', name: 'Premium', icon: 'StarIcon' }
+    { id: 'premium', name: 'Premium', icon: 'StarIcon' },
+    { id: 'whitelabel', name: 'White-Label', icon: 'PaintBrushIcon' },
+    { id: 'collaboration', name: 'Collaboration', icon: 'UsersIcon' },
+    { id: 'versioncontrol', name: 'Version Control', icon: 'ClockIcon' },
+    { id: 'integrations', name: 'Integrations', icon: 'PuzzlePieceIcon' },
+    { id: 'leadcapture', name: 'Lead Capture', icon: 'UserPlusIcon' },
+    { id: 'testing', name: 'Testing', icon: 'CheckCircleIcon' },
+    { id: 'monetization', name: 'Monetization', icon: 'CurrencyDollarIcon' }
   ];
 
   const filteredTools = activeCategory === 'all' 
@@ -119,7 +195,7 @@ const ProfessionalToolsPage = () => {
                   Professional Tools
                 </h1>
                 <p className="font-body text-muted-foreground">
-                  Advanced features to take your landing pages to the next level
+                  Enterprise-grade features to scale your landing page business
                 </p>
               </div>
               <Link

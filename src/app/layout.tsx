@@ -1,29 +1,54 @@
-import React from 'react';
-import '../styles/index.css';
+import type { Metadata } from 'next';
+import { Inter } from 'next/font/google';
+import '@/styles/index.css';
+import '@/styles/tailwind.css';
+import ErrorBoundary from '@/components/ErrorBoundary';
 
-export const viewport = {
-  width: 'device-width',
-  initialScale: 1,
-};
+const inter = Inter({ subsets: ['latin'] });
 
-export const metadata = {
-  title: 'Next.js with Tailwind CSS',
-  description: 'A boilerplate project with Next.js and Tailwind CSS',
-  icons: {
-    icon: [
-      { url: '/favicon.ico', type: 'image/x-icon' }
-    ],
+export const metadata: Metadata = {
+  title: process.env.NEXT_PUBLIC_APP_NAME || 'Landing Page Generator',
+  description: 'Create stunning landing pages with AI-powered tools',
+  keywords: 'landing page, website builder, AI, web design',
+  authors: [{ name: 'Landing Page Generator Team' }],
+  viewport: 'width=device-width, initial-scale=1, maximum-scale=5',
+  themeColor: '#3b82f6',
+  manifest: '/manifest.json',
+  openGraph: {
+    type: 'website',
+    title: 'Landing Page Generator',
+    description: 'Create stunning landing pages with AI-powered tools',
+    siteName: 'Landing Page Generator',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Landing Page Generator',
+    description: 'Create stunning landing pages with AI-powered tools',
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      'max-video-preview': -1,
+      'max-image-preview': 'large',
+      'max-snippet': -1,
+    },
   },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
     <html lang="en">
-      <body>{children}
+      <body className={inter.className}>
+        <ErrorBoundary>
+          {children}
+        </ErrorBoundary>
 
         <script type="module" async src="https://static.rocket.new/rocket-web.js?_cfg=https%3A%2F%2Flandingpa5192back.builtwithrocket.new&_be=https%3A%2F%2Fapplication.rocket.new&_v=0.1.12" />
         <script type="module" defer src="https://static.rocket.new/rocket-shot.js?v=0.0.2" /></body>
