@@ -1,0 +1,105 @@
+'use client';
+
+import { useState } from 'react';
+import Link from 'next/link';
+import Icon from '@/components/ui/AppIcon';
+import UserAccountDropdown from '@/components/common/UserAccountDropdown';
+
+interface HeaderProps {
+  currentPath?: string;
+}
+
+const Header = ({ currentPath = '/landing-page-builder' }: HeaderProps) => {
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  const toggleMobileMenu = () => {
+    setIsMobileMenuOpen(!isMobileMenuOpen);
+  };
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
+
+  return (
+    <header className="fixed top-0 left-0 right-0 h-16 bg-card shadow-warm-sm z-[100]">
+      <div className="h-full px-6 flex items-center justify-between">
+        <div className="flex items-center gap-8">
+          <Link 
+            href="/landing-page-builder" 
+            className="flex items-center gap-3 transition-opacity duration-250 ease-smooth hover:opacity-80"
+            aria-label="Landing Page Generator Home"
+          >
+            <svg 
+              width="40" 
+              height="40" 
+              viewBox="0 0 40 40" 
+              fill="none" 
+              xmlns="http://www.w3.org/2000/svg"
+              className="flex-shrink-0"
+            >
+              <rect width="40" height="40" rx="8" fill="var(--color-primary)"/>
+              <path 
+                d="M12 14C12 12.8954 12.8954 12 14 12H26C27.1046 12 28 12.8954 28 14V20C28 21.1046 27.1046 22 26 22H14C12.8954 22 12 21.1046 12 20V14Z" 
+                fill="var(--color-accent)"
+              />
+              <path 
+                d="M12 25C12 24.4477 12.4477 24 13 24H27C27.5523 24 28 24.4477 28 25V27C28 27.5523 27.5523 28 27 28H13C12.4477 28 12 27.5523 12 27V25Z" 
+                fill="white"
+                fillOpacity="0.6"
+              />
+              <circle cx="16" cy="17" r="1.5" fill="white"/>
+              <circle cx="20" cy="17" r="1.5" fill="white"/>
+              <circle cx="24" cy="17" r="1.5" fill="white"/>
+            </svg>
+            <span className="font-heading text-xl font-semibold text-primary hidden sm:block">
+              Landing Page Generator
+            </span>
+          </Link>
+
+          <div className="hidden md:flex items-center">
+            <span className="font-caption text-sm text-muted-foreground px-4 py-2 rounded-md bg-muted">
+              Landing Page Builder
+            </span>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-4">
+          <div className="hidden md:block">
+            <UserAccountDropdown />
+          </div>
+
+          <button
+            onClick={toggleMobileMenu}
+            className="md:hidden p-2 rounded-md hover:bg-muted transition-colors duration-250 ease-smooth focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+            aria-label="Toggle mobile menu"
+            aria-expanded={isMobileMenuOpen}
+          >
+            <Icon 
+              name={isMobileMenuOpen ? 'XMarkIcon' : 'Bars3Icon'} 
+              size={24} 
+              className="text-primary"
+            />
+          </button>
+        </div>
+      </div>
+
+      {isMobileMenuOpen && (
+        <div className="md:hidden fixed inset-0 top-16 bg-card z-[200]">
+          <nav className="flex flex-col p-6 gap-4">
+            <div className="pb-4 border-b border-border">
+              <span className="font-caption text-sm text-muted-foreground px-4 py-2 rounded-md bg-muted inline-block">
+                Landing Page Builder
+              </span>
+            </div>
+
+            <div className="pt-4">
+              <UserAccountDropdown isMobile onItemClick={closeMobileMenu} />
+            </div>
+          </nav>
+        </div>
+      )}
+    </header>
+  );
+};
+
+export default Header;
