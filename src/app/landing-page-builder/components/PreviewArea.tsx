@@ -6,6 +6,7 @@ import type { FormData } from './LandingPageBuilderInteractive';
 import ModernTemplate from './templates/ModernTemplate';
 import CreativeTemplate from './templates/CreativeTemplate';
 import MinimalTemplate from './templates/MinimalTemplate';
+import { renderToString } from 'react-dom/server';
 
 interface PreviewAreaProps {
   formData: FormData;
@@ -20,6 +21,56 @@ const PreviewArea = ({ formData }: PreviewAreaProps) => {
   const [backgroundColor, setBackgroundColor] = useState('gradient');
   const [showGrid, setShowGrid] = useState(false);
   const [showRulers, setShowRulers] = useState(false);
+
+  // Add new function to open preview in new tab
+  const openInNewTab = () => {
+    try {
+      // Get the current template component
+      const templateComponent = getTemplateComponent();
+      
+      // Render the component to HTML string
+      const htmlContent = renderToString(templateComponent);
+      
+      // Create complete HTML document
+      const fullHtml = `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${formData.headline || 'Landing Page Preview'}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+      overflow-x: hidden;
+    }
+  </style>
+</head>
+<body>
+  ${htmlContent}
+</body>
+</html>
+      `;
+      
+      // Open new tab with the HTML content
+      const newTab = window.open('', '_blank');
+      if (newTab) {
+        newTab.document.write(fullHtml);
+        newTab.document.close();
+      } else {
+        alert('Please allow popups to open preview in new tab');
+      }
+    } catch (error) {
+      console.error('Error opening preview in new tab:', error);
+      alert('Failed to open preview in new tab');
+    }
+  };
 
   useEffect(() => {
     setIsHydrated(true);
@@ -136,6 +187,16 @@ const PreviewArea = ({ formData }: PreviewAreaProps) => {
               aria-label="Zoom in"
             >
               <Icon name="PlusIcon" size={16} className="text-secondary" />
+            </button>
+
+            {/* Open in New Tab Button */}
+            <button
+              onClick={openInNewTab}
+              className="p-2 rounded-md hover:bg-muted transition-colors duration-250 ease-smooth focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2"
+              aria-label="Open in new tab"
+              title="Open preview in new tab"
+            >
+              <Icon name="ArrowTopRightOnSquareIcon" size={16} className="text-secondary" />
             </button>
 
             {/* Settings Toggle */}

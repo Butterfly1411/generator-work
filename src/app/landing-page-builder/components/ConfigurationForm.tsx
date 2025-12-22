@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import Icon from '@/components/ui/AppIcon';
-import type { FormData, ServiceItem, PricingItem, HowItWorksItem, StatisticItem, TestimonialItem, FAQItem } from './LandingPageBuilderInteractive';
+import type { FormData, ServiceItem, PricingItem, HowItWorksItem, StatisticItem, TestimonialItem, FAQItem, SocialMediaItem } from './LandingPageBuilderInteractive';
 
 interface FormErrors {
   companyName?: string;
@@ -31,7 +31,7 @@ const ConfigurationForm = ({
   const [isHydrated, setIsHydrated] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
-  const [activeSection, setActiveSection] = useState<'basic' | 'branding' | 'layout' | 'sections' | 'services' | 'features' | 'pricing' | 'how-it-works' | 'statistics' | 'testimonials' | 'faqs' | 'telegram'>('basic');
+  const [activeSection, setActiveSection] = useState<'basic' | 'branding' | 'layout' | 'sections' | 'services' | 'features' | 'pricing' | 'how-it-works' | 'statistics' | 'testimonials' | 'faqs' | 'telegram' | 'social-media'>('basic');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -326,6 +326,24 @@ const ConfigurationForm = ({
     '#F59E0B',
   ];
 
+  const updateSocialMedia = (id: string, field: keyof SocialMediaItem, value: string | boolean) => {
+    const updatedSocialMedia = formData.socialMedia.map((social) =>
+      social.id === id ? { ...social, [field]: value } : social
+    );
+    handleInputChange('socialMedia', updatedSocialMedia);
+  };
+
+  const socialMediaPlatforms = [
+    { platform: 'telegram', label: 'Telegram', icon: 'ChatBubbleLeftRightIcon', color: '#0088cc', urlPrefix: 'https://t.me/' },
+    { platform: 'instagram', label: 'Instagram', icon: 'CameraIcon', color: '#E4405F', urlPrefix: 'https://instagram.com/' },
+    { platform: 'facebook', label: 'Facebook', icon: 'UserGroupIcon', color: '#1877F2', urlPrefix: 'https://facebook.com/' },
+    { platform: 'twitter', label: 'Twitter/X', icon: 'ChatBubbleOvalLeftEllipsisIcon', color: '#1DA1F2', urlPrefix: 'https://twitter.com/' },
+    { platform: 'linkedin', label: 'LinkedIn', icon: 'BriefcaseIcon', color: '#0A66C2', urlPrefix: 'https://linkedin.com/company/' },
+    { platform: 'youtube', label: 'YouTube', icon: 'VideoCameraIcon', color: '#FF0000', urlPrefix: 'https://youtube.com/' },
+    { platform: 'tiktok', label: 'TikTok', icon: 'MusicalNoteIcon', color: '#000000', urlPrefix: 'https://tiktok.com/@' },
+    { platform: 'whatsapp', label: 'WhatsApp', icon: 'PhoneIcon', color: '#25D366', urlPrefix: 'https://wa.me/' },
+  ];
+
   if (!isHydrated) {
     return (
       <div className="h-full bg-card rounded-lg border border-border p-6">
@@ -366,6 +384,7 @@ const ConfigurationForm = ({
           { key: 'testimonials', label: 'Testimonials', icon: 'ChatBubbleLeftIcon' },
           { key: 'faqs', label: 'FAQs', icon: 'QuestionMarkCircleIcon' },
           { key: 'telegram', label: 'Telegram', icon: 'ChatBubbleLeftRightIcon' },
+          { key: 'social-media', label: 'Social Media', icon: 'ShareIcon' },
         ].map((section) => (
           <button
             key={section.key}
@@ -910,6 +929,7 @@ const ConfigurationForm = ({
                 { key: 'faqs', label: 'FAQs', description: 'Frequently asked questions', icon: 'QuestionMarkCircleIcon' },
                 { key: 'contact', label: 'Contact Form', description: 'Get in touch section with form', icon: 'EnvelopeIcon' },
                 { key: 'cta', label: 'Call-to-Action', description: 'Final conversion section', icon: 'MegaphoneIcon' },
+                { key: 'socialMedia', label: 'Social Media Links', description: 'Social media icons and links in footer', icon: 'ShareIcon' },
               ].map((section) => (
                 <div
                   key={section.key}
@@ -1559,6 +1579,185 @@ const ConfigurationForm = ({
                     <li>Contact form submissions will be sent to your Telegram</li>
                   </ol>
                 </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeSection === 'social-media' && (
+          <div className="space-y-6">
+            <div>
+              <h3 className="font-heading text-lg font-semibold text-primary mb-2">
+                Social Media Links
+              </h3>
+              <p className="font-body text-sm text-muted-foreground mb-6">
+                Configure your social media profiles. All fields are fully editable and can be enabled/disabled individually.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              {formData.socialMedia.map((social) => {
+                const platformInfo = socialMediaPlatforms.find(p => p.platform === social.platform);
+                if (!platformInfo) return null;
+
+                return (
+                  <div
+                    key={social.id}
+                    className={`p-4 rounded-lg border-2 transition-all duration-250 ease-smooth ${
+                      social.enabled
+                        ? 'border-accent/50 bg-accent/5' :'border-border bg-white'
+                    }`}
+                  >
+                    <div className="flex items-start gap-4">
+                      <div
+                        className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-lg"
+                        style={{ backgroundColor: `${platformInfo.color}15` }}
+                      >
+                        <Icon
+                          name={platformInfo.icon as any}
+                          size={24}
+                          style={{ color: platformInfo.color }}
+                        />
+                      </div>
+
+                      <div className="flex-1 space-y-3">
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <h4 className="font-body text-base font-semibold text-primary">
+                              {platformInfo.label}
+                            </h4>
+                            <p className="font-caption text-xs text-muted-foreground mt-0.5">
+                              {platformInfo.urlPrefix}
+                            </p>
+                          </div>
+                          <label className="relative inline-flex items-center cursor-pointer">
+                            <input
+                              type="checkbox"
+                              checked={social.enabled}
+                              onChange={(e) => updateSocialMedia(social.id, 'enabled', e.target.checked)}
+                              className="sr-only peer"
+                            />
+                            <div
+                              className="w-11 h-6 bg-muted rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all"
+                              style={{
+                                backgroundColor: social.enabled ? platformInfo.color : undefined,
+                              }}
+                            ></div>
+                          </label>
+                        </div>
+
+                        {social.enabled && (
+                          <>
+                            <div>
+                              <label className="block font-body text-xs font-medium text-muted-foreground mb-1">
+                                Username/Handle
+                              </label>
+                              <div className="flex items-center gap-2">
+                                <span
+                                  className="px-3 py-2 rounded-l-md border border-r-0 border-input bg-muted font-mono text-xs text-muted-foreground"
+                                  style={{ color: platformInfo.color }}
+                                >
+                                  @
+                                </span>
+                                <input
+                                  type="text"
+                                  value={social.username}
+                                  onChange={(e) => updateSocialMedia(social.id, 'username', e.target.value)}
+                                  className="flex-1 px-3 py-2 rounded-r-md border border-input focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 font-body text-sm text-primary"
+                                  placeholder="yourusername"
+                                  style={{ borderColor: social.username ? platformInfo.color : undefined }}
+                                />
+                              </div>
+                            </div>
+
+                            <div>
+                              <label className="block font-body text-xs font-medium text-muted-foreground mb-1">
+                                Full Profile URL
+                              </label>
+                              <input
+                                type="url"
+                                value={social.url}
+                                onChange={(e) => updateSocialMedia(social.id, 'url', e.target.value)}
+                                className="w-full px-3 py-2 rounded-md border border-input focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 font-mono text-xs text-primary"
+                                placeholder={`${platformInfo.urlPrefix}yourusername`}
+                                style={{ borderColor: social.url ? platformInfo.color : undefined }}
+                              />
+                              <p className="mt-1 font-caption text-xs text-muted-foreground">
+                                Enter complete URL including https://
+                              </p>
+                            </div>
+
+                            {social.username && social.url && (
+                              <div className="p-3 bg-success/10 border border-success/20 rounded-md">
+                                <div className="flex items-start gap-2">
+                                  <Icon name="CheckCircleIcon" size={16} className="text-success flex-shrink-0 mt-0.5" />
+                                  <div>
+                                    <p className="font-body text-xs text-success font-medium">
+                                      {platformInfo.label} configured successfully!
+                                    </p>
+                                    <a
+                                      href={social.url}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="font-caption text-xs text-success hover:underline flex items-center gap-1 mt-1"
+                                    >
+                                      Preview profile
+                                      <Icon name="ArrowTopRightOnSquareIcon" size={12} />
+                                    </a>
+                                  </div>
+                                </div>
+                              </div>
+                            )}
+                          </>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            <div className="p-4 bg-accent/5 border border-accent/20 rounded-lg">
+              <div className="flex gap-3">
+                <Icon name="InformationCircleIcon" size={20} className="text-accent flex-shrink-0 mt-0.5" />
+                <div className="space-y-2">
+                  <p className="font-body text-sm text-primary font-medium">Social Media Tips:</p>
+                  <ul className="font-caption text-xs text-muted-foreground space-y-1 list-disc list-inside">
+                    <li>Enable only the platforms you actively use</li>
+                    <li>Use complete URLs for better SEO and user experience</li>
+                    <li>Keep usernames consistent across all platforms</li>
+                    <li>Verify links work correctly before publishing</li>
+                    <li>Social media links will appear in footer and contact sections</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                <div className="flex items-center gap-2 mb-2">
+                  <Icon name="ChartBarIcon" size={18} className="text-blue-600" />
+                  <h4 className="font-body text-sm font-semibold text-blue-900">Enabled</h4>
+                </div>
+                <p className="font-heading text-2xl font-bold text-blue-600">
+                  {formData.socialMedia.filter(s => s.enabled).length}
+                </p>
+                <p className="font-caption text-xs text-blue-700 mt-1">
+                  Active platforms
+                </p>
+              </div>
+
+              <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+                <div className="flex items-center gap-2 mb-2">
+                  <Icon name="CheckBadgeIcon" size={18} className="text-green-600" />
+                  <h4 className="font-body text-sm font-semibold text-green-900">Configured</h4>
+                </div>
+                <p className="font-heading text-2xl font-bold text-green-600">
+                  {formData.socialMedia.filter(s => s.enabled && s.url && s.username).length}
+                </p>
+                <p className="font-caption text-xs text-green-700 mt-1">
+                  Fully set up
+                </p>
               </div>
             </div>
           </div>

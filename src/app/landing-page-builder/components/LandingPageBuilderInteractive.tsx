@@ -55,6 +55,14 @@ export interface FAQItem {
   answer: string;
 }
 
+export interface SocialMediaItem {
+  id: string;
+  platform: 'telegram' | 'instagram' | 'facebook' | 'twitter' | 'linkedin' | 'youtube' | 'tiktok' | 'whatsapp';
+  url: string;
+  username: string;
+  enabled: boolean;
+}
+
 export interface FormData {
   companyName: string;
   title: string;
@@ -76,6 +84,7 @@ export interface FormData {
   logoUrl: string;
   fontSize: 'small' | 'medium' | 'large' | 'extra-large';
   fontFamily: 'inter' | 'roboto' | 'poppins' | 'montserrat' | 'playfair' | 'lato';
+  socialMedia: SocialMediaItem[];
   enabledSections: {
     navbar: boolean;
     hero: boolean;
@@ -88,6 +97,7 @@ export interface FormData {
     faqs: boolean;
     contact: boolean;
     cta: boolean;
+    socialMedia: boolean;
   };
 }
 
@@ -249,6 +259,16 @@ const LandingPageBuilderInteractive = () => {
     fontFamily: 'inter',
     navbarVariant: 'classic',
     heroVariant: 'centered',
+    socialMedia: [
+      { id: '1', platform: 'telegram', url: '', username: '', enabled: false },
+      { id: '2', platform: 'instagram', url: '', username: '', enabled: false },
+      { id: '3', platform: 'facebook', url: '', username: '', enabled: false },
+      { id: '4', platform: 'twitter', url: '', username: '', enabled: false },
+      { id: '5', platform: 'linkedin', url: '', username: '', enabled: false },
+      { id: '6', platform: 'youtube', url: '', username: '', enabled: false },
+      { id: '7', platform: 'tiktok', url: '', username: '', enabled: false },
+      { id: '8', platform: 'whatsapp', url: '', username: '', enabled: false },
+    ],
     enabledSections: {
       navbar: true,
       hero: true,
@@ -261,6 +281,7 @@ const LandingPageBuilderInteractive = () => {
       faqs: true,
       contact: true,
       cta: true,
+      socialMedia: true,
     },
   });
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
