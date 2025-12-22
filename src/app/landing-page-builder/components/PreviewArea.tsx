@@ -90,9 +90,7 @@ const PreviewArea = ({ formData }: PreviewAreaProps) => {
           <button
             onClick={() => setPreviewDevice('desktop')}
             className={`p-2 rounded-md transition-all duration-250 ease-smooth ${
-              previewDevice === 'desktop'
-                ? 'bg-accent text-accent-foreground'
-                : 'hover:bg-muted text-secondary'
+              previewDevice === 'desktop' ?'bg-accent text-accent-foreground' :'hover:bg-muted text-secondary'
             }`}
             aria-label="Desktop view"
           >
@@ -102,8 +100,7 @@ const PreviewArea = ({ formData }: PreviewAreaProps) => {
             onClick={() => setPreviewDevice('tablet')}
             className={`p-2 rounded-md transition-all duration-250 ease-smooth ${
               previewDevice === 'tablet'
-                ? 'bg-accent text-accent-foreground'
-                : 'hover:bg-muted text-secondary'
+                ? 'bg-accent text-accent-foreground' :'hover:bg-muted text-secondary'
             }`}
             aria-label="Tablet view"
           >
@@ -112,9 +109,7 @@ const PreviewArea = ({ formData }: PreviewAreaProps) => {
           <button
             onClick={() => setPreviewDevice('mobile')}
             className={`p-2 rounded-md transition-all duration-250 ease-smooth ${
-              previewDevice === 'mobile'
-                ? 'bg-accent text-accent-foreground'
-                : 'hover:bg-muted text-secondary'
+              previewDevice === 'mobile' ?'bg-accent text-accent-foreground' :'hover:bg-muted text-secondary'
             }`}
             aria-label="Mobile view"
           >

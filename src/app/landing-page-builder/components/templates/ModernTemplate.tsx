@@ -77,28 +77,30 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
     switch (formData.navbarVariant) {
       case 'centered':
         return (
-          <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border">
+          <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-border animate-fade-in-down shadow-warm-sm">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex flex-col items-center py-4 gap-4">
                 {formData.logoUrl && (
                   <img
                     src={formData.logoUrl}
                     alt={`${formData.companyName || 'Company'} logo`}
-                    className="h-10 w-auto object-contain"
+                    className="h-10 w-auto object-contain animate-fade-in"
                   />
                 )}
                 <div className="flex items-center gap-6">
-                  {navLinks.map((link) => (
+                  {navLinks.map((link, index) => (
                     <a
                       key={link}
                       href={`#${link.toLowerCase()}`}
-                      className="font-body text-sm text-primary hover:text-accent transition-colors duration-250 ease-smooth"
+                      className="font-body text-sm text-primary hover:text-accent transition-all duration-300 ease-smooth relative group"
+                      style={{ animationDelay: `${index * 100}ms` }}
                     >
                       {link}
+                      <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
                     </a>
                   ))}
                   <button
-                    className="px-4 py-2 rounded-md text-white font-body text-sm font-medium hover:opacity-90 transition-opacity duration-250 ease-smooth"
+                    className="px-4 py-2 rounded-md text-white font-body text-sm font-medium hover:shadow-warm-lg transition-all duration-300 ease-smooth transform hover:scale-105 active:scale-95"
                     style={{ backgroundColor: formData.primaryColor || '#F97316' }}
                   >
                     {formData.ctaButtonText || 'Get Started'}
@@ -111,18 +113,18 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
 
       case 'minimal':
         return (
-          <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm">
+          <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-md shadow-warm-sm animate-fade-in-down">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
               <div className="flex items-center justify-between">
                 {formData.logoUrl && (
                   <img
                     src={formData.logoUrl}
                     alt={`${formData.companyName || 'Company'} logo`}
-                    className="h-8 w-auto object-contain"
+                    className="h-8 w-auto object-contain animate-fade-in"
                   />
                 )}
                 <button
-                  className="px-6 py-2 rounded-md text-white font-body text-sm font-medium hover:opacity-90 transition-opacity duration-250 ease-smooth"
+                  className="px-6 py-2 rounded-md text-white font-body text-sm font-medium hover:shadow-warm-lg transition-all duration-300 ease-smooth transform hover:scale-105 active:scale-95"
                   style={{ backgroundColor: formData.primaryColor || '#F97316' }}
                 >
                   {formData.ctaButtonText || 'Get Started'}
@@ -135,28 +137,30 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
       case 'sidebar':
         return (
           <>
-            <div className="hidden lg:block fixed left-0 top-0 h-screen w-64 bg-white border-r border-border z-50 overflow-y-auto">
+            <div className="hidden lg:block fixed left-0 top-0 h-screen w-64 bg-white border-r border-border z-50 overflow-y-auto shadow-warm-lg animate-slide-in-left">
               <div className="p-6 space-y-8">
                 {formData.logoUrl && (
                   <img
                     src={formData.logoUrl}
                     alt={`${formData.companyName || 'Company'} logo`}
-                    className="h-12 w-auto object-contain"
+                    className="h-12 w-auto object-contain animate-fade-in"
                   />
                 )}
                 <nav className="space-y-4">
-                  {navLinks.map((link) => (
+                  {navLinks.map((link, index) => (
                     <a
                       key={link}
                       href={`#${link.toLowerCase()}`}
-                      className="block font-body text-sm text-primary hover:text-accent transition-colors duration-250 ease-smooth py-2"
+                      className="block font-body text-sm text-primary hover:text-accent transition-all duration-300 ease-smooth py-2 relative group pl-4"
+                      style={{ animationDelay: `${index * 100}ms` }}
                     >
+                      <span className="absolute left-0 top-1/2 -translate-y-1/2 w-0 h-8 bg-accent transition-all duration-300 group-hover:w-1 rounded-r"></span>
                       {link}
                     </a>
                   ))}
                 </nav>
                 <button
-                  className="w-full px-4 py-3 rounded-md text-white font-body text-sm font-medium hover:opacity-90 transition-opacity duration-250 ease-smooth"
+                  className="w-full px-4 py-3 rounded-md text-white font-body text-sm font-medium hover:shadow-warm-lg transition-all duration-300 ease-smooth transform hover:scale-105 active:scale-95"
                   style={{ backgroundColor: formData.primaryColor || '#F97316' }}
                 >
                   {formData.ctaButtonText || 'Get Started'}
@@ -169,7 +173,7 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
 
       default: // classic
         return (
-          <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border">
+          <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-border shadow-warm-sm animate-fade-in-down">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="flex items-center justify-between h-16">
                 <div className="flex items-center gap-8">
@@ -177,23 +181,25 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
                     <img
                       src={formData.logoUrl}
                       alt={`${formData.companyName || 'Company'} logo`}
-                      className="h-10 w-auto object-contain"
+                      className="h-10 w-auto object-contain animate-fade-in"
                     />
                   )}
                   <div className="hidden md:flex items-center gap-6">
-                    {navLinks.map((link) => (
+                    {navLinks.map((link, index) => (
                       <a
                         key={link}
                         href={`#${link.toLowerCase()}`}
-                        className="font-body text-sm text-primary hover:text-accent transition-colors duration-250 ease-smooth"
+                        className="font-body text-sm text-primary hover:text-accent transition-all duration-300 ease-smooth relative group"
+                        style={{ animationDelay: `${index * 100}ms` }}
                       >
                         {link}
+                        <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-accent transition-all duration-300 group-hover:w-full"></span>
                       </a>
                     ))}
                   </div>
                 </div>
                 <button
-                  className="px-4 py-2 rounded-md text-white font-body text-sm font-medium hover:opacity-90 transition-opacity duration-250 ease-smooth"
+                  className="px-4 py-2 rounded-md text-white font-body text-sm font-medium hover:shadow-warm-lg transition-all duration-300 ease-smooth transform hover:scale-105 active:scale-95"
                   style={{ backgroundColor: formData.primaryColor || '#F97316' }}
                 >
                   {formData.ctaButtonText || 'Get Started'}
@@ -210,15 +216,15 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
 
     const heroContent = (
       <>
-        <h1 className={`font-heading ${fontSizes.hero} font-bold text-white mb-4 sm:mb-6 md:mb-8 leading-tight`}>
+        <h1 className={`font-heading ${fontSizes.hero} font-bold text-white mb-4 sm:mb-6 md:mb-8 leading-tight animate-fade-in-up`}>
           {formData.title || 'Your Amazing Product Title'}
         </h1>
-        <p className={`${fontSizes.heroSub} text-white/95 mb-8 sm:mb-10 md:mb-12 max-w-3xl leading-relaxed`}>
+        <p className={`${fontSizes.heroSub} text-white/95 mb-8 sm:mb-10 md:mb-12 max-w-3xl leading-relaxed animate-fade-in-up`} style={{ animationDelay: '200ms' }}>
           {formData.subtitle || 'Create stunning landing pages in minutes without any coding knowledge.'}
         </p>
         <button
-          className={`px-8 sm:px-10 md:px-12 lg:px-14 py-3.5 sm:py-4 rounded-lg bg-white ${fontSizes.body} font-semibold hover:bg-white/95 transition-all duration-250 ease-smooth shadow-warm-lg`}
-          style={{ color: formData.primaryColor || '#F97316' }}
+          className={`px-8 sm:px-10 md:px-12 lg:px-14 py-3.5 sm:py-4 rounded-lg bg-white ${fontSizes.body} font-semibold hover:shadow-warm-2xl transition-all duration-300 ease-smooth transform hover:scale-105 active:scale-95 animate-fade-in-up`}
+          style={{ color: formData.primaryColor || '#F97316', animationDelay: '400ms' }}
         >
           {formData.ctaButtonText || 'Get Started'}
         </button>
@@ -231,13 +237,14 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
           <section className="py-16 sm:py-20 md:py-24 lg:py-32 px-4 sm:px-6 lg:px-8">
             <div className="max-w-7xl mx-auto">
               <div className="grid md:grid-cols-2 gap-12 items-center">
-                <div className="text-left">
+                <div className="text-left animate-fade-in-up">
                   {heroContent}
                 </div>
-                <div className="relative h-[300px] md:h-[500px] rounded-2xl overflow-hidden bg-muted">
-                  <div className="absolute inset-0 flex items-center justify-center">
+                <div className="relative h-[300px] md:h-[500px] rounded-2xl overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 animate-fade-in-up group" style={{ animationDelay: '300ms' }}>
+                  <div className="absolute inset-0 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
                     <Icon name="PhotoIcon" size={80} className="text-muted-foreground" />
                   </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
                 </div>
               </div>
             </div>
@@ -247,10 +254,11 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
       case 'fullscreen':
         return (
           <section
-            className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 text-center"
+            className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 text-center overflow-hidden"
             style={{ backgroundColor: formData.primaryColor || '#F97316' }}
           >
-            <div className="absolute inset-0 bg-black/30"></div>
+            <div className="absolute inset-0 bg-gradient-to-br from-black/20 via-transparent to-black/20"></div>
+            <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0YzAtMi4yMDktMS43OTEtNC00LTRzLTQgMS43OTEtNCA0IDEuNzkxIDQgNCA0IDQtMS43OTEgNC00em0wLTI4YzAtMi4yMDktMS43OTEtNC00LTRzLTQgMS43OTEtNCA0IDEuNzkxIDQgNCA0IDQtMS43OTEgNC00eiIvPjwvZz48L2c+PC9zdmc+')] opacity-30"></div>
             <div className="relative z-10 max-w-5xl mx-auto">
               {heroContent}
             </div>
@@ -260,7 +268,7 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
       case 'video':
         return (
           <section className="relative py-24 sm:py-32 md:py-40 lg:py-48 px-4 sm:px-6 lg:px-8 text-center overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-black to-gray-900">
+            <div className="absolute inset-0 bg-gradient-to-br from-purple-900 via-gray-900 to-black">
               <div className="absolute inset-0 opacity-20">
                 <div className="w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzRjMC0yLjIwOS0xLjc5MS00LTQtNHMtNCAxLjc5MS00IDQgMS43OTEgNCA0IDQgNC0xLjc5MSA0LTR6bTAtMjhjMC0yLjIwOS0xLjc5MS00LTQtNHMtNCAxLjc5MS00IDQgMS43OTEgNCA0IDQgNC0xLjc5MSA0LTR6TTYgMzRjMC0yLjIwOS0xLjc5MS00LTQtNHMtNCAxLjc5MS00IDQgMS43OTEgNCA0IDQgNC0xLjc5MSA0LTR6Ii8+PC9nPjwvZz48L3N2Zz4=')]"></div>
               </div>
@@ -278,16 +286,16 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
             style={{ backgroundColor: formData.primaryColor || '#F97316' }}
           >
             <div className="absolute inset-0 opacity-10">
-              <div className="absolute top-0 left-0 w-48 h-48 sm:w-64 sm:h-64 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
-              <div className="absolute bottom-0 right-0 w-64 h-64 sm:w-96 sm:h-96 bg-white rounded-full translate-x-1/2 translate-y-1/2"></div>
+              <div className="absolute top-0 left-0 w-48 h-48 sm:w-64 sm:h-64 bg-white rounded-full -translate-x-1/2 -translate-y-1/2 animate-pulse-glow"></div>
+              <div className="absolute bottom-0 right-0 w-64 h-64 sm:w-96 sm:h-96 bg-white rounded-full translate-x-1/2 translate-y-1/2 animate-pulse-glow" style={{ animationDelay: '1s' }}></div>
             </div>
             <div className="max-w-5xl mx-auto relative z-10">
               {formData.logoUrl && (
-                <div className="mb-6 sm:mb-8 flex justify-center">
+                <div className="mb-6 sm:mb-8 flex justify-center animate-fade-in">
                   <img
                     src={formData.logoUrl}
                     alt={`${formData.companyName || 'Company'} logo`}
-                    className="h-12 sm:h-16 md:h-20 lg:h-24 w-auto object-contain drop-shadow-lg"
+                    className="h-12 sm:h-16 md:h-20 lg:h-24 w-auto object-contain drop-shadow-2xl"
                   />
                 </div>
               )}
@@ -305,31 +313,33 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
 
       {/* Services Section */}
       {formData.enabledSections?.services && formData.services?.length > 0 && (
-        <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-white">
+        <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
           <div className="max-w-7xl mx-auto">
-            <h2 className={`font-heading ${fontSizes.heading} font-bold text-primary text-center mb-3 sm:mb-4 md:mb-5`}>
+            <h2 className={`font-heading ${fontSizes.heading} font-bold text-primary text-center mb-3 sm:mb-4 md:mb-5 animate-fade-in-up`}>
               Our Services
             </h2>
-            <p className={`${fontSizes.subheading} text-muted-foreground text-center mb-10 sm:mb-14 md:mb-16 lg:mb-20 max-w-2xl mx-auto px-4 leading-relaxed`}>
+            <p className={`${fontSizes.subheading} text-muted-foreground text-center mb-10 sm:mb-14 md:mb-16 lg:mb-20 max-w-2xl mx-auto px-4 leading-relaxed animate-fade-in-up`} style={{ animationDelay: '200ms' }}>
               Comprehensive solutions designed to help you succeed
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 md:gap-8 lg:gap-10">
-              {formData.services.map((service) => (
+              {formData.services.map((service, index) => (
                 <div
                   key={service.id}
-                  className="text-center p-7 sm:p-8 md:p-9 lg:p-10 rounded-2xl border border-border hover:shadow-warm-xl transition-all duration-300 ease-smooth hover:-translate-y-1 active:translate-y-0"
+                  className="group text-center p-7 sm:p-8 md:p-9 lg:p-10 rounded-2xl border border-border hover:shadow-warm-2xl transition-all duration-500 ease-smooth hover:-translate-y-2 active:translate-y-0 bg-white animate-scale-in"
+                  style={{ animationDelay: `${index * 150}ms` }}
                 >
                   <div
-                    className="w-20 h-20 sm:w-22 sm:h-22 md:w-24 md:h-24 rounded-2xl flex items-center justify-center mx-auto mb-5 sm:mb-6 md:mb-7"
+                    className="w-20 h-20 sm:w-22 sm:h-22 md:w-24 md:h-24 rounded-2xl flex items-center justify-center mx-auto mb-5 sm:mb-6 md:mb-7 group-hover:scale-110 group-hover:rotate-3 transition-all duration-500"
                     style={{ backgroundColor: `${formData.primaryColor || '#F97316'}15` }}
                   >
                     <Icon
                       name={service.icon as any}
                       size={window.innerWidth < 640 ? 36 : window.innerWidth < 768 ? 40 : 44}
                       style={{ color: formData.primaryColor || '#F97316' }}
+                      className="transition-transform duration-500 group-hover:scale-110"
                     />
                   </div>
-                  <h3 className={`font-heading ${fontSizes.subheading} font-semibold text-primary mb-3 sm:mb-4`}>
+                  <h3 className={`font-heading ${fontSizes.subheading} font-semibold text-primary mb-3 sm:mb-4 transition-colors duration-300 group-hover:text-accent`}>
                     {service.title}
                   </h3>
                   <p className={`${fontSizes.body} text-muted-foreground leading-relaxed`}>
@@ -500,8 +510,7 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
                   <button
                     className={`w-full py-3.5 sm:py-4 rounded-lg font-body text-base sm:text-lg font-semibold transition-all duration-300 ease-smooth ${
                       plan.highlighted
-                        ? 'text-white hover:opacity-90'
-                        : 'border-2 hover:bg-opacity-5'
+                        ? 'text-white hover:opacity-90' :'border-2 hover:bg-opacity-5'
                     }`}
                     style={
                       plan.highlighted

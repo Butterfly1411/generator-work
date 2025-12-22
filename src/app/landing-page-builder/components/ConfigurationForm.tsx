@@ -342,8 +342,8 @@ const ConfigurationForm = ({
   }
 
   return (
-    <div className="h-full bg-card rounded-lg border border-border overflow-hidden flex flex-col">
-      <div className="p-6 border-b border-border">
+    <div className="h-full bg-white rounded-xl shadow-md border border-gray-200 flex flex-col overflow-hidden">
+      <div className="p-6 border-b border-gray-200">
         <h2 className="font-heading text-xl font-semibold text-primary">
           Configure Your Landing Page
         </h2>
@@ -352,7 +352,7 @@ const ConfigurationForm = ({
         </p>
       </div>
 
-      <div className="flex border-b border-border overflow-x-auto">
+      <div className="flex border-b border-gray-200 overflow-x-auto">
         {[
           { key: 'basic', label: 'Basic', icon: 'InformationCircleIcon' },
           { key: 'branding', label: 'Branding', icon: 'SwatchIcon' },
@@ -372,8 +372,7 @@ const ConfigurationForm = ({
             onClick={() => setActiveSection(section.key as any)}
             className={`flex items-center gap-2 px-4 py-3 font-body text-sm font-medium border-b-2 transition-colors duration-250 ease-smooth whitespace-nowrap ${
               activeSection === section.key
-                ? 'border-accent text-accent'
-                : 'border-transparent text-muted-foreground hover:text-primary'
+                ? 'border-accent text-accent' :'border-transparent text-muted-foreground hover:text-primary'
             }`}
           >
             <Icon name={section.icon as any} size={18} />
@@ -382,7 +381,7 @@ const ConfigurationForm = ({
         ))}
       </div>
 
-      <div className="flex-1 overflow-y-auto p-6 space-y-6">
+      <div className="flex-1 overflow-y-auto p-4 sm:p-6">
         {activeSection === 'basic' && (
           <>
             <div>
@@ -400,8 +399,7 @@ const ConfigurationForm = ({
                 onBlur={() => handleBlur('companyName')}
                 className={`w-full px-4 py-2 rounded-md border ${
                   errors.companyName && touched.companyName
-                    ? 'border-error focus:ring-error'
-                    : 'border-input focus:ring-accent'
+                    ? 'border-error focus:ring-error' :'border-input focus:ring-accent'
                 } focus:outline-none focus:ring-2 focus:ring-offset-2 font-body text-sm text-primary`}
                 placeholder="Enter your company name"
               />
@@ -428,8 +426,7 @@ const ConfigurationForm = ({
                 onBlur={() => handleBlur('title')}
                 className={`w-full px-4 py-2 rounded-md border ${
                   errors.title && touched.title
-                    ? 'border-error focus:ring-error'
-                    : 'border-input focus:ring-accent'
+                    ? 'border-error focus:ring-error' :'border-input focus:ring-accent'
                 } focus:outline-none focus:ring-2 focus:ring-offset-2 font-body text-sm text-primary`}
                 placeholder="Enter your main headline"
               />
@@ -456,8 +453,7 @@ const ConfigurationForm = ({
                 rows={3}
                 className={`w-full px-4 py-2 rounded-md border ${
                   errors.subtitle && touched.subtitle
-                    ? 'border-error focus:ring-error'
-                    : 'border-input focus:ring-accent'
+                    ? 'border-error focus:ring-error' :'border-input focus:ring-accent'
                 } focus:outline-none focus:ring-2 focus:ring-offset-2 font-body text-sm text-primary resize-none`}
                 placeholder="Enter a compelling subtitle"
               />
@@ -484,8 +480,7 @@ const ConfigurationForm = ({
                 onBlur={() => handleBlur('ctaButtonText')}
                 className={`w-full px-4 py-2 rounded-md border ${
                   errors.ctaButtonText && touched.ctaButtonText
-                    ? 'border-error focus:ring-error'
-                    : 'border-input focus:ring-accent'
+                    ? 'border-error focus:ring-error' :'border-input focus:ring-accent'
                 } focus:outline-none focus:ring-2 focus:ring-offset-2 font-body text-sm text-primary`}
                 placeholder="Get Started"
               />
@@ -512,15 +507,13 @@ const ConfigurationForm = ({
                     onClick={() => handleInputChange('selectedTemplate', template.id)}
                     className={`flex items-start gap-3 p-4 rounded-md border-2 transition-all duration-250 ease-smooth ${
                       formData.selectedTemplate === template.id
-                        ? 'border-accent bg-accent/5'
-                        : 'border-border hover:border-accent/50'
+                        ? 'border-accent bg-accent/5' :'border-border hover:border-accent/50'
                     } focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2`}
                   >
                     <div
                       className={`flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-md ${
                         formData.selectedTemplate === template.id
-                          ? 'bg-accent text-white'
-                          : 'bg-muted text-secondary'
+                          ? 'bg-accent text-white' :'bg-muted text-secondary'
                       }`}
                     >
                       <Icon name={template.icon as any} size={20} />
@@ -529,8 +522,7 @@ const ConfigurationForm = ({
                       <span
                         className={`block font-body text-sm font-medium mb-1 ${
                           formData.selectedTemplate === template.id
-                            ? 'text-accent'
-                            : 'text-primary'
+                            ? 'text-accent' :'text-primary'
                         }`}
                       >
                         {template.name}
@@ -640,8 +632,7 @@ const ConfigurationForm = ({
                     onClick={() => handleInputChange('fontSize', option.value)}
                     className={`flex items-center justify-between p-4 rounded-md border-2 transition-all duration-250 ease-smooth ${
                       formData.fontSize === option.value
-                        ? 'border-accent bg-accent/5'
-                        : 'border-border hover:border-accent/50'
+                        ? 'border-accent bg-accent/5' :'border-border hover:border-accent/50'
                     } focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2`}
                   >
                     <div className="flex-1 text-left">
@@ -675,8 +666,7 @@ const ConfigurationForm = ({
                     onClick={() => handleInputChange('fontFamily', option.value)}
                     className={`flex items-center justify-between p-4 rounded-md border-2 transition-all duration-250 ease-smooth ${
                       formData.fontFamily === option.value
-                        ? 'border-accent bg-accent/5'
-                        : 'border-border hover:border-accent/50'
+                        ? 'border-accent bg-accent/5' :'border-border hover:border-accent/50'
                     } focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2`}
                   >
                     <div className="flex-1 text-left">
@@ -717,15 +707,13 @@ const ConfigurationForm = ({
                     onClick={() => handleInputChange('navbarVariant', variant.value)}
                     className={`flex items-start gap-3 p-4 rounded-lg border-2 transition-all duration-250 ease-smooth ${
                       formData.navbarVariant === variant.value
-                        ? 'border-accent bg-accent/5'
-                        : 'border-border hover:border-accent/50'
+                        ? 'border-accent bg-accent/5' :'border-border hover:border-accent/50'
                     }`}
                   >
                     <div
                       className={`flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-md ${
                         formData.navbarVariant === variant.value
-                          ? 'bg-accent text-white'
-                          : 'bg-muted text-secondary'
+                          ? 'bg-accent text-white' :'bg-muted text-secondary'
                       }`}
                     >
                       <Icon name={variant.icon as any} size={20} />
@@ -767,15 +755,13 @@ const ConfigurationForm = ({
                     onClick={() => handleInputChange('heroVariant', variant.value)}
                     className={`flex items-start gap-3 p-4 rounded-lg border-2 transition-all duration-250 ease-smooth ${
                       formData.heroVariant === variant.value
-                        ? 'border-accent bg-accent/5'
-                        : 'border-border hover:border-accent/50'
+                        ? 'border-accent bg-accent/5' :'border-border hover:border-accent/50'
                     }`}
                   >
                     <div
                       className={`flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-md ${
                         formData.heroVariant === variant.value
-                          ? 'bg-accent text-white'
-                          : 'bg-muted text-secondary'
+                          ? 'bg-accent text-white' :'bg-muted text-secondary'
                       }`}
                     >
                       <Icon name={variant.icon as any} size={20} />
@@ -821,15 +807,13 @@ const ConfigurationForm = ({
                     onClick={() => handleInputChange('navbarVariant', variant.value)}
                     className={`flex items-start gap-3 p-4 rounded-lg border-2 transition-all duration-250 ease-smooth ${
                       formData.navbarVariant === variant.value
-                        ? 'border-accent bg-accent/5'
-                        : 'border-border hover:border-accent/50'
+                        ? 'border-accent bg-accent/5' :'border-border hover:border-accent/50'
                     }`}
                   >
                     <div
                       className={`flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-md ${
                         formData.navbarVariant === variant.value
-                          ? 'bg-accent text-white'
-                          : 'bg-muted text-secondary'
+                          ? 'bg-accent text-white' :'bg-muted text-secondary'
                       }`}
                     >
                       <Icon name={variant.icon as any} size={20} />
@@ -871,15 +855,13 @@ const ConfigurationForm = ({
                     onClick={() => handleInputChange('heroVariant', variant.value)}
                     className={`flex items-start gap-3 p-4 rounded-lg border-2 transition-all duration-250 ease-smooth ${
                       formData.heroVariant === variant.value
-                        ? 'border-accent bg-accent/5'
-                        : 'border-border hover:border-accent/50'
+                        ? 'border-accent bg-accent/5' :'border-border hover:border-accent/50'
                     }`}
                   >
                     <div
                       className={`flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-md ${
                         formData.heroVariant === variant.value
-                          ? 'bg-accent text-white'
-                          : 'bg-muted text-secondary'
+                          ? 'bg-accent text-white' :'bg-muted text-secondary'
                       }`}
                     >
                       <Icon name={variant.icon as any} size={20} />
@@ -1511,8 +1493,7 @@ const ConfigurationForm = ({
                 onBlur={() => handleBlur('telegramBotToken')}
                 className={`w-full px-4 py-2 rounded-md border ${
                   errors.telegramBotToken && touched.telegramBotToken
-                    ? 'border-error focus:ring-error'
-                    : 'border-input focus:ring-accent'
+                    ? 'border-error focus:ring-error' :'border-input focus:ring-accent'
                 } focus:outline-none focus:ring-2 focus:ring-offset-2 font-mono text-sm text-primary`}
                 placeholder="1234567890:ABCdefGHIjklMNOpqrsTUVwxyz"
               />
@@ -1550,8 +1531,7 @@ const ConfigurationForm = ({
                 onBlur={() => handleBlur('telegramChannelId')}
                 className={`w-full px-4 py-2 rounded-md border ${
                   errors.telegramChannelId && touched.telegramChannelId
-                    ? 'border-error focus:ring-error'
-                    : 'border-input focus:ring-accent'
+                    ? 'border-error focus:ring-error' :'border-input focus:ring-accent'
                 } focus:outline-none focus:ring-2 focus:ring-offset-2 font-mono text-sm text-primary`}
                 placeholder="@yourchannel or -1001234567890"
               />
@@ -1585,7 +1565,7 @@ const ConfigurationForm = ({
         )}
       </div>
 
-      <div className="p-6 border-t border-border space-y-3">
+      <div className="border-t border-gray-200 p-4 bg-gray-50 space-y-2">
         <button
           onClick={onSaveDraft}
           className="w-full px-4 py-3 rounded-md bg-secondary text-secondary-foreground font-body text-sm font-medium hover:bg-secondary/90 transition-colors duration-250 ease-smooth focus:outline-none focus:ring-2 focus:ring-secondary focus:ring-offset-2 flex items-center justify-center gap-2"

@@ -201,11 +201,13 @@ const CreativeTemplate = ({ formData }: TemplateProps) => {
 
     return (
       <section className="relative py-20 sm:py-24 md:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-purple-600 via-pink-600 to-orange-500"></div>
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-600 via-pink-600 to-orange-500">
+          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDM0YzAtMi4yMDktMS43OTEtNC00LTRzLTQgMS43OTEtNCA0IDEuNzkxIDQgNCA0IDQtMS43OTEgNC00ek02IDM0YzAtMi4yMDktMS43OTEtNC00LTRzLTQgMS43OTEtNCA0IDEuNzkxIDQgNCA0IDQtMS43OTEgNC00eiIvPjwvZz48L2c+PC9zdmc+')] opacity-20"></div>
+        </div>
         
         <div className="max-w-5xl mx-auto relative z-10 text-center">
           {formData.logoUrl && (
-            <div className="mb-6 sm:mb-8 flex justify-center">
+            <div className="mb-6 sm:mb-8 flex justify-center animate-bounce-subtle">
               <img
                 src={formData.logoUrl}
                 alt={`${formData.companyName || 'Company'} logo`}
@@ -215,18 +217,25 @@ const CreativeTemplate = ({ formData }: TemplateProps) => {
           )}
           
           <h1 
-            className={`font-heading ${fontSizes.hero} font-bold mb-4 sm:mb-6 md:mb-8 leading-tight bg-gradient-to-r from-purple-600 via-pink-600 to-orange-600 bg-clip-text text-transparent`}
+            className={`font-heading ${fontSizes.hero} font-bold mb-4 sm:mb-6 md:mb-8 leading-tight animate-fade-in-up`}
+            style={{
+              background: 'linear-gradient(135deg, #ffffff 0%, #f3f4f6 100%)',
+              WebkitBackgroundClip: 'text',
+              WebkitTextFillColor: 'transparent',
+              backgroundClip: 'text'
+            }}
           >
             {formData.title || 'Your Amazing Product Title'}
           </h1>
-          <p className={`${fontSizes.heroSub} text-gray-700 mb-8 sm:mb-10 md:mb-12 max-w-3xl mx-auto leading-relaxed px-2`}>
+          <p className={`${fontSizes.heroSub} text-white/95 mb-8 sm:mb-10 md:mb-12 max-w-3xl mx-auto leading-relaxed px-2 animate-fade-in-up`} style={{ animationDelay: '200ms' }}>
             {formData.subtitle || 'Create stunning landing pages in minutes'}
           </p>
           <button
-            className="px-8 sm:px-10 md:px-12 lg:px-14 py-3.5 sm:py-4 md:py-4.5 rounded-full text-white font-body text-base sm:text-lg font-semibold hover:opacity-90 transition-all duration-300 ease-smooth shadow-warm-xl hover:shadow-warm-2xl transform hover:scale-105 active:scale-100"
-            style={{ backgroundColor: formData.primaryColor || '#F97316' }}
+            className={`px-8 sm:px-10 md:px-12 lg:px-14 py-3.5 sm:py-4 md:py-4.5 rounded-full text-white font-body text-base sm:text-lg font-semibold hover:shadow-warm-2xl transition-all duration-500 ease-smooth transform hover:scale-110 active:scale-95 animate-fade-in-up group relative overflow-hidden`}
+            style={{ backgroundColor: formData.primaryColor || '#F97316', animationDelay: '400ms' }}
           >
-            {formData.ctaButtonText || 'Get Started'} →
+            <span className="relative z-10">{formData.ctaButtonText || 'Get Started'} →</span>
+            <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity duration-500"></div>
           </button>
         </div>
       </section>
@@ -240,19 +249,19 @@ const CreativeTemplate = ({ formData }: TemplateProps) => {
       
       {/* Wrap all sections with visibility checks */}
       {formData.enabledSections?.services && formData.services?.length > 0 && (
-        <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-white">
+        <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-white overflow-hidden">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-10 sm:mb-14 md:mb-16 lg:mb-20">
               <span 
-                className="inline-block font-body text-sm sm:text-base font-semibold uppercase tracking-wider mb-4 sm:mb-5"
+                className="inline-block font-body text-sm sm:text-base font-semibold uppercase tracking-wider mb-4 sm:mb-5 animate-fade-in-down"
                 style={{ color: formData.primaryColor || '#F97316' }}
               >
                 What We Offer
               </span>
-              <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-3 sm:mb-4 md:mb-5">
+              <h2 className="font-heading text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-primary mb-3 sm:mb-4 md:mb-5 animate-fade-in-up">
                 Our Services
               </h2>
-              <p className="font-body text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto px-4 leading-relaxed">
+              <p className="font-body text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-2xl mx-auto px-4 leading-relaxed animate-fade-in-up" style={{ animationDelay: '200ms' }}>
                 Comprehensive solutions designed to help you succeed
               </p>
             </div>
@@ -261,21 +270,24 @@ const CreativeTemplate = ({ formData }: TemplateProps) => {
               {formData.services.map((service, index) => (
                 <div
                   key={service.id}
-                  className="group p-7 sm:p-8 md:p-9 lg:p-10 rounded-3xl bg-gradient-to-br from-white to-slate-50 border border-border hover:shadow-warm-2xl transition-all duration-500 ease-smooth"
+                  className="group p-7 sm:p-8 md:p-9 lg:p-10 rounded-3xl bg-gradient-to-br from-white to-slate-50 border border-border hover:shadow-creative-lg transition-all duration-500 ease-smooth hover:-translate-y-3 hover:rotate-1 animate-scale-in"
+                  style={{ animationDelay: `${index * 150}ms` }}
                 >
                   <div className="flex flex-col sm:flex-row items-start gap-5 sm:gap-6">
                     <div
-                      className="flex-shrink-0 w-18 h-18 sm:w-20 sm:h-20 md:w-22 md:h-22 rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300 ease-smooth"
+                      className="flex-shrink-0 w-18 h-18 sm:w-20 sm:h-20 md:w-22 md:h-22 rounded-2xl flex items-center justify-center group-hover:scale-110 group-hover:-rotate-6 transition-all duration-500 ease-smooth relative overflow-hidden"
                       style={{ backgroundColor: `${formData.primaryColor || '#F97316'}20` }}
                     >
+                      <div className="absolute inset-0 bg-shimmer-gradient bg-[length:200%_100%] group-hover:animate-shimmer"></div>
                       <Icon
                         name={service.icon as any}
                         size={window.innerWidth < 640 ? 32 : window.innerWidth < 768 ? 36 : 40}
                         style={{ color: formData.primaryColor || '#F97316' }}
+                        className="relative z-10 transition-transform duration-500 group-hover:scale-110"
                       />
                     </div>
                     <div className="flex-1">
-                      <h3 className="font-heading text-xl sm:text-2xl md:text-2xl font-bold text-primary mb-3 sm:mb-4">
+                      <h3 className="font-heading text-xl sm:text-2xl md:text-2xl font-bold text-primary mb-3 sm:mb-4 group-hover:text-accent transition-colors duration-300">
                         {service.title}
                       </h3>
                       <p className="font-body text-sm sm:text-base md:text-base text-muted-foreground leading-relaxed">

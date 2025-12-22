@@ -8,12 +8,12 @@ const NotFound = () => {
     const router = useRouter();
 
     const handleGoHome = () => {
-        router.push('/');
+        router?.push('/');
     };
 
     const handleGoBack = () => {
         if (typeof window !== 'undefined') {
-            window.history.back();
+            window.history?.back();
         }
     };
 

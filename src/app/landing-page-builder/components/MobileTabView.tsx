@@ -49,9 +49,7 @@ const MobileTabView = ({
         <button
           onClick={() => setActiveTab('config')}
           className={`flex-1 flex items-center justify-center gap-2 px-4 py-4 font-body text-sm font-medium border-b-2 transition-colors duration-250 ease-smooth ${
-            activeTab === 'config'
-              ? 'border-accent text-accent bg-accent/5'
-              : 'border-transparent text-muted-foreground'
+            activeTab === 'config' ?'border-accent text-accent bg-accent/5' :'border-transparent text-muted-foreground'
           }`}
         >
           <Icon name="Cog6ToothIcon" size={18} />
@@ -60,9 +58,7 @@ const MobileTabView = ({
         <button
           onClick={() => setActiveTab('preview')}
           className={`flex-1 flex items-center justify-center gap-2 px-4 py-4 font-body text-sm font-medium border-b-2 transition-colors duration-250 ease-smooth ${
-            activeTab === 'preview'
-              ? 'border-accent text-accent bg-accent/5'
-              : 'border-transparent text-muted-foreground'
+            activeTab === 'preview' ?'border-accent text-accent bg-accent/5' :'border-transparent text-muted-foreground'
           }`}
         >
           <Icon name="EyeIcon" size={18} />

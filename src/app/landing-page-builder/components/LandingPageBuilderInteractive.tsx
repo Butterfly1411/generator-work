@@ -5,6 +5,12 @@ import Icon from '@/components/ui/AppIcon';
 import ConfigurationForm from './ConfigurationForm';
 import PreviewArea from './PreviewArea';
 import MobileTabView from './MobileTabView';
+import OnboardingTour from './OnboardingTour';
+import AISuggestions from './AISuggestions';
+import TutorialHelper from './TutorialHelper';
+import ProgressTracker from './ProgressTracker';
+import CollaborationPanel from './CollaborationPanel';
+import SocialShare from './SocialShare';
 
 export interface ServiceItem {
   id: string;
@@ -88,6 +94,7 @@ export interface FormData {
 const LandingPageBuilderInteractive = () => {
   const [isHydrated, setIsHydrated] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [isFirstVisit, setIsFirstVisit] = useState(false);
   const [formData, setFormData] = useState<FormData>({
     companyName: '',
     title: '',
@@ -266,8 +273,54 @@ const LandingPageBuilderInteractive = () => {
     };
     checkMobile();
     window.addEventListener('resize', checkMobile);
+
+    // Check if first visit
+    const hasVisited = localStorage.getItem('landing-page-builder-visited');
+    if (!hasVisited) {
+      setIsFirstVisit(true);
+    }
+
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
+
+  const handleOnboardingComplete = () => {
+    localStorage.setItem('landing-page-builder-visited', 'true');
+    setIsFirstVisit(false);
+    showMessage('Welcome! You can restart the tour anytime from the Help menu.');
+  };
+
+  const handleAISuggestion = (category: string, text: string) => {
+    const updatedData = { ...formData };
+    
+    switch (category) {
+      case 'title':
+        updatedData.title = text;
+        break;
+      case 'subtitle':
+        updatedData.subtitle = text;
+        break;
+      case 'cta':
+        updatedData.ctaButtonText = text;
+        break;
+      case 'feature':
+        if (!updatedData.features.includes(text)) {
+          updatedData.features = [...updatedData.features, text];
+        }
+        break;
+      case 'service':
+        const newService = {
+          id: Date.now().toString(),
+          icon: 'SparklesIcon',
+          title: text,
+          description: 'AI-suggested service',
+        };
+        updatedData.services = [...updatedData.services, newService];
+        break;
+    }
+    
+    setFormData(updatedData);
+    showMessage(`Applied AI suggestion: ${text.substring(0, 50)}...`);
+  };
 
   const handleFormChange = (data: FormData) => {
     setFormData(data);
@@ -306,6 +359,11 @@ const LandingPageBuilderInteractive = () => {
 
   return (
     <div className="h-screen bg-background flex flex-col">
+      <OnboardingTour
+        isFirstVisit={isFirstVisit}
+        onComplete={handleOnboardingComplete}
+      />
+
       {showSuccessMessage && (
         <div className="fixed top-20 right-6 z-[150] animate-slide-in-right">
           <div className="bg-success text-success-foreground px-6 py-3 rounded-md shadow-warm-lg flex items-center gap-3">
@@ -314,6 +372,25 @@ const LandingPageBuilderInteractive = () => {
           </div>
         </div>
       )}
+
+      {/* Enhanced Action Bar */}
+      <div className="bg-white border-b border-gray-200 px-6 py-3 shadow-sm">
+        <div className="flex items-center justify-between gap-4 flex-wrap">
+          <div className="flex items-center gap-3">
+            <h1 className="text-xl font-bold text-heading">Landing Page Builder</h1>
+          </div>
+          
+          <div className="flex items-center gap-3 flex-wrap">
+            <TutorialHelper />
+            <AISuggestions onApplySuggestion={handleAISuggestion} />
+            <CollaborationPanel />
+            <SocialShare 
+              projectTitle={formData.title || 'My Landing Page'}
+              projectUrl={window.location.href}
+            />
+          </div>
+        </div>
+      </div>
 
       <div className="flex-1 overflow-hidden p-3 sm:p-4 md:p-6">
         {isMobile ? (
@@ -325,15 +402,23 @@ const LandingPageBuilderInteractive = () => {
             onExportReact={handleExportReact}
           />
         ) : (
-          <div className="h-full grid grid-cols-1 lg:grid-cols-2 gap-4 md:gap-6">
-            <ConfigurationForm
-              formData={formData}
-              onFormChange={handleFormChange}
-              onSaveDraft={handleSaveDraft}
-              onExportHTML={handleExportHTML}
-              onExportReact={handleExportReact}
-            />
-            <PreviewArea formData={formData} />
+          <div className="h-full grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
+            {/* Left Sidebar - Configuration + Progress */}
+            <div className="lg:col-span-1 space-y-4 overflow-y-auto">
+              <ProgressTracker formData={formData} />
+              <ConfigurationForm
+                formData={formData}
+                onFormChange={handleFormChange}
+                onSaveDraft={handleSaveDraft}
+                onExportHTML={handleExportHTML}
+                onExportReact={handleExportReact}
+              />
+            </div>
+            
+            {/* Right Side - Preview */}
+            <div className="lg:col-span-2" data-tour="preview-area">
+              <PreviewArea formData={formData} />
+            </div>
           </div>
         )}
       </div>

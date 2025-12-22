@@ -25,7 +25,7 @@ const Header = ({ currentPath = '/landing-page-builder' }: HeaderProps) => {
       <div className="h-full px-6 flex items-center justify-between">
         <div className="flex items-center gap-8">
           <Link 
-            href="/landing-page-builder" 
+            href="/workspace-dashboard" 
             className="flex items-center gap-3 transition-opacity duration-250 ease-smooth hover:opacity-80"
             aria-label="Landing Page Generator Home"
           >
@@ -86,10 +86,52 @@ const Header = ({ currentPath = '/landing-page-builder' }: HeaderProps) => {
       {isMobileMenuOpen && (
         <div className="md:hidden fixed inset-0 top-16 bg-card z-[200]">
           <nav className="flex flex-col p-6 gap-4">
-            <div className="pb-4 border-b border-border">
-              <span className="font-caption text-sm text-muted-foreground px-4 py-2 rounded-md bg-muted inline-block">
-                Landing Page Builder
-              </span>
+            <div className="pb-4 border-b border-border flex flex-col gap-2">
+              <Link
+                href="/workspace-dashboard"
+                onClick={closeMobileMenu}
+                className={`font-caption text-sm px-4 py-2 rounded-md transition-colors duration-250 ${
+                  currentPath === '/workspace-dashboard' ?'text-accent bg-accent/10 font-medium' :'text-muted-foreground hover:text-primary hover:bg-muted'
+                }`}
+              >
+                Workspace
+              </Link>
+              <Link
+                href="/professional-tools"
+                onClick={closeMobileMenu}
+                className={`font-caption text-sm px-4 py-2 rounded-md transition-colors duration-250 ${
+                  currentPath === '/professional-tools' ?'text-accent bg-accent/10 font-medium' :'text-muted-foreground hover:text-primary hover:bg-muted'
+                }`}
+              >
+                Professional Tools
+              </Link>
+              <Link
+                href="/template-gallery"
+                onClick={closeMobileMenu}
+                className={`font-caption text-sm px-4 py-2 rounded-md transition-colors duration-250 ${
+                  currentPath === '/template-gallery' ?'text-accent bg-accent/10 font-medium' :'text-muted-foreground hover:text-primary hover:bg-muted'
+                }`}
+              >
+                Templates
+              </Link>
+              <Link
+                href="/template-customization-hub"
+                onClick={closeMobileMenu}
+                className={`font-caption text-sm px-4 py-2 rounded-md transition-colors duration-250 ${
+                  currentPath === '/template-customization-hub' ?'text-accent bg-accent/10 font-medium' :'text-muted-foreground hover:text-primary hover:bg-muted'
+                }`}
+              >
+                Customize Template
+              </Link>
+              <Link
+                href="/landing-page-builder"
+                onClick={closeMobileMenu}
+                className={`font-caption text-sm px-4 py-2 rounded-md transition-colors duration-250 ${
+                  currentPath === '/landing-page-builder' ?'text-accent bg-accent/10 font-medium' :'text-muted-foreground hover:text-primary hover:bg-muted'
+                }`}
+              >
+                Builder
+              </Link>
             </div>
 
             <div className="pt-4">
