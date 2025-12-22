@@ -387,7 +387,7 @@ const PreviewArea = ({ formData }: PreviewAreaProps) => {
             maxWidth: isFullScreen ? 'none' : (previewDevice === 'desktop' ? '1400px' : getDeviceWidth()),
           }}
         >
-          <div className={`bg-white ${isFullScreen ? 'shadow-none min-h-full' : 'shadow-warm-lg rounded-lg'} overflow-y-auto overflow-x-hidden`}>
+          <div className={`bg-white ${isFullScreen ? 'shadow-none min-h-full' : 'shadow-warm-lg rounded-lg'}`}>
             {getTemplateComponent()}
           </div>
         </div>

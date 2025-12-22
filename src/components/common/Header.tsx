@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Icon from '@/components/ui/AppIcon';
 import UserAccountDropdown from '@/components/common/UserAccountDropdown';
@@ -20,22 +20,35 @@ const Header = ({ currentPath = '/landing-page-builder' }: HeaderProps) => {
     setIsMobileMenuOpen(false);
   };
 
+  // Prevent body scroll when mobile menu is open
+  useEffect(() => {
+    if (isMobileMenuOpen) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isMobileMenuOpen]);
+
   return (
     <header className="fixed top-0 left-0 right-0 h-16 bg-card shadow-warm-sm z-[100]">
-      <div className="h-full px-6 flex items-center justify-between">
-        <div className="flex items-center gap-8">
+      <div className="h-full px-4 sm:px-6 flex items-center justify-between max-w-screen-2xl mx-auto">
+        <div className="flex items-center gap-3 sm:gap-4 md:gap-6 flex-1 min-w-0">
           <Link 
             href="/workspace-dashboard" 
-            className="flex items-center gap-3 transition-opacity duration-250 ease-smooth hover:opacity-80"
+            className="flex items-center gap-2 sm:gap-3 transition-opacity duration-250 ease-smooth hover:opacity-80 flex-shrink-0"
             aria-label="Landing Page Generator Home"
           >
             <svg 
-              width="40" 
-              height="40" 
+              width="32" 
+              height="32" 
               viewBox="0 0 40 40" 
               fill="none" 
               xmlns="http://www.w3.org/2000/svg"
-              className="flex-shrink-0"
+              className="flex-shrink-0 sm:w-10 sm:h-10"
             >
               <rect width="40" height="40" rx="8" fill="var(--color-primary)"/>
               <path 
@@ -51,19 +64,19 @@ const Header = ({ currentPath = '/landing-page-builder' }: HeaderProps) => {
               <circle cx="20" cy="17" r="1.5" fill="white"/>
               <circle cx="24" cy="17" r="1.5" fill="white"/>
             </svg>
-            <span className="font-heading text-xl font-semibold text-primary hidden sm:block">
+            <span className="font-heading text-base sm:text-lg md:text-xl font-semibold text-primary hidden xs:block truncate">
               Landing Page Generator
             </span>
           </Link>
 
-          <div className="hidden md:flex items-center">
-            <span className="font-caption text-sm text-muted-foreground px-4 py-2 rounded-md bg-muted">
+          <div className="hidden lg:flex items-center flex-shrink-0">
+            <span className="font-caption text-xs sm:text-sm text-muted-foreground px-3 py-1.5 rounded-md bg-muted whitespace-nowrap">
               Landing Page Builder
             </span>
           </div>
         </div>
 
-        <div className="flex items-center gap-4">
+        <div className="flex items-center gap-3 sm:gap-4 flex-shrink-0">
           <div className="hidden md:block">
             <UserAccountDropdown />
           </div>
@@ -84,61 +97,68 @@ const Header = ({ currentPath = '/landing-page-builder' }: HeaderProps) => {
       </div>
 
       {isMobileMenuOpen && (
-        <div className="md:hidden fixed inset-0 top-16 bg-card z-[200]">
-          <nav className="flex flex-col p-6 gap-4">
-            <div className="pb-4 border-b border-border flex flex-col gap-2">
-              <Link
-                href="/workspace-dashboard"
-                onClick={closeMobileMenu}
-                className={`font-caption text-sm px-4 py-2 rounded-md transition-colors duration-250 ${
-                  currentPath === '/workspace-dashboard' ?'text-accent bg-accent/10 font-medium' :'text-muted-foreground hover:text-primary hover:bg-muted'
-                }`}
-              >
-                Workspace
-              </Link>
-              <Link
-                href="/professional-tools"
-                onClick={closeMobileMenu}
-                className={`font-caption text-sm px-4 py-2 rounded-md transition-colors duration-250 ${
-                  currentPath === '/professional-tools' ?'text-accent bg-accent/10 font-medium' :'text-muted-foreground hover:text-primary hover:bg-muted'
-                }`}
-              >
-                Professional Tools
-              </Link>
-              <Link
-                href="/template-gallery"
-                onClick={closeMobileMenu}
-                className={`font-caption text-sm px-4 py-2 rounded-md transition-colors duration-250 ${
-                  currentPath === '/template-gallery' ?'text-accent bg-accent/10 font-medium' :'text-muted-foreground hover:text-primary hover:bg-muted'
-                }`}
-              >
-                Templates
-              </Link>
-              <Link
-                href="/template-customization-hub"
-                onClick={closeMobileMenu}
-                className={`font-caption text-sm px-4 py-2 rounded-md transition-colors duration-250 ${
-                  currentPath === '/template-customization-hub' ?'text-accent bg-accent/10 font-medium' :'text-muted-foreground hover:text-primary hover:bg-muted'
-                }`}
-              >
-                Customize Template
-              </Link>
-              <Link
-                href="/landing-page-builder"
-                onClick={closeMobileMenu}
-                className={`font-caption text-sm px-4 py-2 rounded-md transition-colors duration-250 ${
-                  currentPath === '/landing-page-builder' ?'text-accent bg-accent/10 font-medium' :'text-muted-foreground hover:text-primary hover:bg-muted'
-                }`}
-              >
-                Builder
-              </Link>
-            </div>
+        <>
+          <div 
+            className="md:hidden fixed inset-0 bg-black/50 z-[150]"
+            onClick={closeMobileMenu}
+            aria-hidden="true"
+          />
+          <div className="md:hidden fixed inset-x-0 top-16 bottom-0 bg-card z-[200] overflow-y-auto">
+            <nav className="flex flex-col p-4 sm:p-6 gap-3 sm:gap-4 h-full">
+              <div className="pb-3 sm:pb-4 border-b border-border flex flex-col gap-2">
+                <Link
+                  href="/workspace-dashboard"
+                  onClick={closeMobileMenu}
+                  className={`font-caption text-sm px-3 sm:px-4 py-2 rounded-md transition-colors duration-250 ${
+                    currentPath === '/workspace-dashboard' ?'text-accent bg-accent/10 font-medium' :'text-muted-foreground hover:text-primary hover:bg-muted'
+                  }`}
+                >
+                  Workspace
+                </Link>
+                <Link
+                  href="/professional-tools"
+                  onClick={closeMobileMenu}
+                  className={`font-caption text-sm px-3 sm:px-4 py-2 rounded-md transition-colors duration-250 ${
+                    currentPath === '/professional-tools' ?'text-accent bg-accent/10 font-medium' :'text-muted-foreground hover:text-primary hover:bg-muted'
+                  }`}
+                >
+                  Professional Tools
+                </Link>
+                <Link
+                  href="/template-gallery"
+                  onClick={closeMobileMenu}
+                  className={`font-caption text-sm px-3 sm:px-4 py-2 rounded-md transition-colors duration-250 ${
+                    currentPath === '/template-gallery' ?'text-accent bg-accent/10 font-medium' :'text-muted-foreground hover:text-primary hover:bg-muted'
+                  }`}
+                >
+                  Templates
+                </Link>
+                <Link
+                  href="/template-customization-hub"
+                  onClick={closeMobileMenu}
+                  className={`font-caption text-sm px-3 sm:px-4 py-2 rounded-md transition-colors duration-250 ${
+                    currentPath === '/template-customization-hub' ?'text-accent bg-accent/10 font-medium' :'text-muted-foreground hover:text-primary hover:bg-muted'
+                  }`}
+                >
+                  Customize Template
+                </Link>
+                <Link
+                  href="/landing-page-builder"
+                  onClick={closeMobileMenu}
+                  className={`font-caption text-sm px-3 sm:px-4 py-2 rounded-md transition-colors duration-250 ${
+                    currentPath === '/landing-page-builder' ?'text-accent bg-accent/10 font-medium' :'text-muted-foreground hover:text-primary hover:bg-muted'
+                  }`}
+                >
+                  Builder
+                </Link>
+              </div>
 
-            <div className="pt-4">
-              <UserAccountDropdown isMobile onItemClick={closeMobileMenu} />
-            </div>
-          </nav>
-        </div>
+              <div className="pt-3 sm:pt-4">
+                <UserAccountDropdown isMobile onItemClick={closeMobileMenu} />
+              </div>
+            </nav>
+          </div>
+        </>
       )}
     </header>
   );

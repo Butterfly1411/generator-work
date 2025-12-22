@@ -31,7 +31,7 @@ const ConfigurationForm = ({
   const [isHydrated, setIsHydrated] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
-  const [activeSection, setActiveSection] = useState<'basic' | 'branding' | 'layout' | 'sections' | 'services' | 'features' | 'pricing' | 'how-it-works' | 'statistics' | 'testimonials' | 'faqs' | 'telegram' | 'social-media'>('basic');
+  const [activeSection, setActiveSection] = useState<'basic' | 'branding' | 'layout' | 'sections' | 'services' | 'features' | 'pricing' | 'how-it-works' | 'statistics' | 'testimonials' | 'faqs' | 'telegram' | 'social-media' | 'white-label' | 'seo'>('basic');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -385,6 +385,8 @@ const ConfigurationForm = ({
           { key: 'faqs', label: 'FAQs', icon: 'QuestionMarkCircleIcon' },
           { key: 'telegram', label: 'Telegram', icon: 'ChatBubbleLeftRightIcon' },
           { key: 'social-media', label: 'Social Media', icon: 'ShareIcon' },
+          { key: 'white-label', label: 'White Label', icon: 'BuildingOfficeIcon' },
+          { key: 'seo', label: 'SEO', icon: 'MagnifyingGlassIcon' },
         ].map((section) => (
           <button
             key={section.key}
@@ -1758,6 +1760,350 @@ const ConfigurationForm = ({
                 <p className="font-caption text-xs text-green-700 mt-1">
                   Fully set up
                 </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeSection === 'white-label' && (
+          <div className="space-y-6">
+            <div>
+              <h3 className="font-heading text-lg font-semibold text-primary mb-2">White Label Settings</h3>
+              <p className="font-body text-sm text-muted-foreground mb-6">
+                Customize branding and appearance for client projects
+              </p>
+            </div>
+
+            <div>
+              <label className="block font-body text-sm font-medium text-primary mb-2">
+                Secondary Color
+              </label>
+              <div className="flex items-center gap-3">
+                <input
+                  type="color"
+                  value={formData.secondaryColor}
+                  onChange={(e) => handleInputChange('secondaryColor', e.target.value)}
+                  className="w-12 h-12 rounded-md border border-input cursor-pointer"
+                />
+                <input
+                  type="text"
+                  value={formData.secondaryColor}
+                  onChange={(e) => handleInputChange('secondaryColor', e.target.value)}
+                  className="flex-1 px-4 py-2 rounded-md border border-input focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 font-mono text-sm text-primary"
+                  placeholder="#10B981"
+                />
+              </div>
+              <p className="mt-2 font-caption text-xs text-muted-foreground">
+                Used for accents, buttons, and highlights
+              </p>
+            </div>
+
+            <div>
+              <label className="block font-body text-sm font-medium text-primary mb-2">
+                Favicon URL
+              </label>
+              <input
+                type="url"
+                value={formData.faviconUrl}
+                onChange={(e) => handleInputChange('faviconUrl', e.target.value)}
+                className="w-full px-4 py-2 rounded-md border border-input focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 font-body text-sm text-primary"
+                placeholder="https://example.com/favicon.ico"
+              />
+              <p className="mt-2 font-caption text-xs text-muted-foreground">
+                Recommended: 32x32px or 64x64px (ICO or PNG format)
+              </p>
+            </div>
+
+            <div>
+              <label className="block font-body text-sm font-medium text-primary mb-2">
+                Footer Text
+              </label>
+              <textarea
+                value={formData.footerText}
+                onChange={(e) => handleInputChange('footerText', e.target.value)}
+                rows={3}
+                className="w-full px-4 py-2 rounded-md border border-input focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 font-body text-sm text-primary resize-none"
+                placeholder="© 2025 Your Company. All rights reserved."
+              />
+              <p className="mt-2 font-caption text-xs text-muted-foreground">
+                Displayed at the bottom of your landing page
+              </p>
+            </div>
+
+            <div className="flex items-center justify-between p-4 bg-muted rounded-lg">
+              <div className="flex-1">
+                <h4 className="font-body text-sm font-medium text-primary mb-1">
+                  Remove "Powered by" Badge
+                </h4>
+                <p className="font-caption text-xs text-muted-foreground">
+                  Hide platform branding from your landing pages
+                </p>
+              </div>
+              <label className="relative inline-flex items-center cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={formData.removePoweredBy}
+                  onChange={(e) => handleInputChange('removePoweredBy', e.target.checked)}
+                  className="sr-only peer"
+                />
+                <div
+                  className="w-11 h-6 bg-border rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all"
+                  style={{
+                    backgroundColor: formData.removePoweredBy ? formData.primaryColor : undefined,
+                  }}
+                ></div>
+              </label>
+            </div>
+
+            <div>
+              <label className="block font-body text-sm font-medium text-primary mb-2">
+                Custom Domain
+              </label>
+              <input
+                type="text"
+                value={formData.customDomain}
+                onChange={(e) => handleInputChange('customDomain', e.target.value)}
+                className="w-full px-4 py-2 rounded-md border border-input focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 font-body text-sm text-primary"
+                placeholder="pages.yourcompany.com"
+              />
+              <p className="mt-2 font-caption text-xs text-muted-foreground">
+                Enter your custom subdomain (without http:// or https://)
+              </p>
+            </div>
+
+            <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
+              <div className="flex gap-3">
+                <Icon name="InformationCircleIcon" size={20} className="text-blue-600 flex-shrink-0 mt-0.5" />
+                <div>
+                  <h4 className="font-body text-sm font-medium text-blue-900 mb-1">
+                    DNS Configuration Required
+                  </h4>
+                  <p className="font-caption text-xs text-blue-700">
+                    To use a custom domain, you'll need to configure DNS settings. Contact support for assistance with CNAME records setup.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {activeSection === 'seo' && (
+          <div className="space-y-6">
+            <div>
+              <h3 className="font-heading text-lg font-semibold text-primary mb-2">SEO Optimization</h3>
+              <p className="font-body text-sm text-muted-foreground mb-6">
+                Optimize your landing page for search engines and social media
+              </p>
+            </div>
+
+            {/* Basic SEO */}
+            <div className="space-y-4 p-4 bg-muted rounded-lg">
+              <h4 className="font-body text-base font-semibold text-primary flex items-center gap-2">
+                <Icon name="DocumentTextIcon" size={20} />
+                Basic SEO
+              </h4>
+
+              <div>
+                <label className="block font-body text-xs font-medium text-muted-foreground mb-1">
+                  Page Title
+                </label>
+                <input
+                  type="text"
+                  value={formData.seoTitle}
+                  onChange={(e) => handleInputChange('seoTitle', e.target.value)}
+                  className="w-full px-3 py-2 rounded-md border border-input focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 font-body text-sm text-primary"
+                  placeholder="Your page title (50-60 characters)"
+                />
+                <p className="mt-1 font-caption text-xs text-muted-foreground">
+                  {formData.seoTitle.length} characters {formData.seoTitle.length < 50 ? '(too short)' : formData.seoTitle.length > 60 ? '(too long)' : '(optimal)'}
+                </p>
+              </div>
+
+              <div>
+                <label className="block font-body text-xs font-medium text-muted-foreground mb-1">
+                  Meta Description
+                </label>
+                <textarea
+                  value={formData.seoDescription}
+                  onChange={(e) => handleInputChange('seoDescription', e.target.value)}
+                  rows={3}
+                  className="w-full px-3 py-2 rounded-md border border-input focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 font-body text-sm text-primary resize-none"
+                  placeholder="Brief description (150-160 characters)"
+                />
+                <p className="mt-1 font-caption text-xs text-muted-foreground">
+                  {formData.seoDescription.length} characters {formData.seoDescription.length < 150 ? '(too short)' : formData.seoDescription.length > 160 ? '(too long)' : '(optimal)'}
+                </p>
+              </div>
+
+              <div>
+                <label className="block font-body text-xs font-medium text-muted-foreground mb-1">
+                  Keywords (comma separated)
+                </label>
+                <input
+                  type="text"
+                  value={formData.seoKeywords}
+                  onChange={(e) => handleInputChange('seoKeywords', e.target.value)}
+                  className="w-full px-3 py-2 rounded-md border border-input focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 font-body text-sm text-primary"
+                  placeholder="keyword1, keyword2, keyword3"
+                />
+              </div>
+            </div>
+
+            {/* Open Graph */}
+            <div className="space-y-4 p-4 bg-muted rounded-lg">
+              <h4 className="font-body text-base font-semibold text-primary flex items-center gap-2">
+                <Icon name="ShareIcon" size={20} />
+                Open Graph (Facebook/LinkedIn)
+              </h4>
+
+              <div>
+                <label className="block font-body text-xs font-medium text-muted-foreground mb-1">
+                  OG Title
+                </label>
+                <input
+                  type="text"
+                  value={formData.ogTitle}
+                  onChange={(e) => handleInputChange('ogTitle', e.target.value)}
+                  className="w-full px-3 py-2 rounded-md border border-input focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 font-body text-sm text-primary"
+                  placeholder="Title for social sharing"
+                />
+              </div>
+
+              <div>
+                <label className="block font-body text-xs font-medium text-muted-foreground mb-1">
+                  OG Description
+                </label>
+                <textarea
+                  value={formData.ogDescription}
+                  onChange={(e) => handleInputChange('ogDescription', e.target.value)}
+                  rows={2}
+                  className="w-full px-3 py-2 rounded-md border border-input focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 font-body text-sm text-primary resize-none"
+                  placeholder="Description for social media"
+                />
+              </div>
+
+              <div>
+                <label className="block font-body text-xs font-medium text-muted-foreground mb-1">
+                  OG Image URL
+                </label>
+                <input
+                  type="url"
+                  value={formData.ogImage}
+                  onChange={(e) => handleInputChange('ogImage', e.target.value)}
+                  className="w-full px-3 py-2 rounded-md border border-input focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 font-body text-sm text-primary"
+                  placeholder="https://example.com/image.jpg"
+                />
+                <p className="mt-1 font-caption text-xs text-muted-foreground">
+                  Recommended: 1200x630 pixels
+                </p>
+              </div>
+            </div>
+
+            {/* Twitter Card */}
+            <div className="space-y-4 p-4 bg-muted rounded-lg">
+              <h4 className="font-body text-base font-semibold text-primary flex items-center gap-2">
+                <Icon name="ChatBubbleLeftRightIcon" size={20} />
+                Twitter Card
+              </h4>
+
+              <div>
+                <label className="block font-body text-xs font-medium text-muted-foreground mb-1">
+                  Twitter Title
+                </label>
+                <input
+                  type="text"
+                  value={formData.twitterTitle}
+                  onChange={(e) => handleInputChange('twitterTitle', e.target.value)}
+                  className="w-full px-3 py-2 rounded-md border border-input focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 font-body text-sm text-primary"
+                  placeholder="Title for Twitter sharing"
+                />
+              </div>
+
+              <div>
+                <label className="block font-body text-xs font-medium text-muted-foreground mb-1">
+                  Twitter Description
+                </label>
+                <textarea
+                  value={formData.twitterDescription}
+                  onChange={(e) => handleInputChange('twitterDescription', e.target.value)}
+                  rows={2}
+                  className="w-full px-3 py-2 rounded-md border border-input focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 font-body text-sm text-primary resize-none"
+                  placeholder="Description for Twitter card"
+                />
+              </div>
+
+              <div>
+                <label className="block font-body text-xs font-medium text-muted-foreground mb-1">
+                  Twitter Image URL
+                </label>
+                <input
+                  type="url"
+                  value={formData.twitterImage}
+                  onChange={(e) => handleInputChange('twitterImage', e.target.value)}
+                  className="w-full px-3 py-2 rounded-md border border-input focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 font-body text-sm text-primary"
+                  placeholder="https://example.com/image.jpg"
+                />
+                <p className="mt-1 font-caption text-xs text-muted-foreground">
+                  Recommended: 1200x675 pixels
+                </p>
+              </div>
+            </div>
+
+            {/* Advanced SEO */}
+            <div className="space-y-4 p-4 bg-muted rounded-lg">
+              <h4 className="font-body text-base font-semibold text-primary flex items-center gap-2">
+                <Icon name="Cog6ToothIcon" size={20} />
+                Advanced Settings
+              </h4>
+
+              <div>
+                <label className="block font-body text-xs font-medium text-muted-foreground mb-1">
+                  Canonical URL
+                </label>
+                <input
+                  type="url"
+                  value={formData.canonicalUrl}
+                  onChange={(e) => handleInputChange('canonicalUrl', e.target.value)}
+                  className="w-full px-3 py-2 rounded-md border border-input focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 font-body text-sm text-primary"
+                  placeholder="https://yourdomain.com/page"
+                />
+                <p className="mt-1 font-caption text-xs text-muted-foreground">
+                  Helps prevent duplicate content issues
+                </p>
+              </div>
+
+              <div>
+                <label className="block font-body text-xs font-medium text-muted-foreground mb-1">
+                  Robots Meta Tag
+                </label>
+                <select
+                  value={formData.robots}
+                  onChange={(e) => handleInputChange('robots', e.target.value)}
+                  className="w-full px-3 py-2 rounded-md border border-input focus:outline-none focus:ring-2 focus:ring-accent focus:ring-offset-2 font-body text-sm text-primary"
+                >
+                  <option value="index, follow">Index & Follow (Recommended)</option>
+                  <option value="index, nofollow">Index & No Follow</option>
+                  <option value="noindex, follow">No Index & Follow</option>
+                  <option value="noindex, nofollow">No Index & No Follow</option>
+                </select>
+              </div>
+            </div>
+
+            <div className="p-4 bg-green-50 border border-green-200 rounded-lg">
+              <div className="flex gap-3">
+                <Icon name="CheckCircleIcon" size={20} className="text-green-600 flex-shrink-0 mt-0.5" />
+                <div>
+                  <h4 className="font-body text-sm font-medium text-green-900 mb-1">
+                    SEO Tips
+                  </h4>
+                  <ul className="font-caption text-xs text-green-700 space-y-1 list-disc list-inside">
+                    <li>Keep titles under 60 characters for best display</li>
+                    <li>Meta descriptions should be 150-160 characters</li>
+                    <li>Use unique images for social sharing (1200x630px)</li>
+                    <li>Include target keywords naturally in your content</li>
+                    <li>Set canonical URLs to avoid duplicate content penalties</li>
+                  </ul>
+                </div>
               </div>
             </div>
           </div>

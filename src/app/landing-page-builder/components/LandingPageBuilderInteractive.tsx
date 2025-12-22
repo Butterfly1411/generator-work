@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import Icon from '@/components/ui/AppIcon';
 import ConfigurationForm from './ConfigurationForm';
 import PreviewArea from './PreviewArea';
@@ -99,12 +99,35 @@ export interface FormData {
     cta: boolean;
     socialMedia: boolean;
   };
+  // White Label Settings
+  secondaryColor: string;
+  faviconUrl: string;
+  footerText: string;
+  removePoweredBy: boolean;
+  customDomain: string;
+  // SEO Settings
+  seoTitle: string;
+  seoDescription: string;
+  seoKeywords: string;
+  ogTitle: string;
+  ogDescription: string;
+  ogImage: string;
+  twitterTitle: string;
+  twitterDescription: string;
+  twitterImage: string;
+  canonicalUrl: string;
+  robots: string;
 }
 
 const LandingPageBuilderInteractive = () => {
   const [isHydrated, setIsHydrated] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [isFirstVisit, setIsFirstVisit] = useState(false);
+  const [leftPanelWidth, setLeftPanelWidth] = useState(33.33); // percentage
+  const [isResizing, setIsResizing] = useState(false);
+  const [isPreviewMaximized, setIsPreviewMaximized] = useState(false);
+  const containerRef = useRef<HTMLDivElement>(null);
+  
   const [formData, setFormData] = useState<FormData>({
     companyName: '',
     title: '',
@@ -283,6 +306,24 @@ const LandingPageBuilderInteractive = () => {
       cta: true,
       socialMedia: true,
     },
+    // White Label Defaults
+    secondaryColor: '#10B981',
+    faviconUrl: '',
+    footerText: '© 2025 Your Company. All rights reserved.',
+    removePoweredBy: false,
+    customDomain: '',
+    // SEO Defaults
+    seoTitle: '',
+    seoDescription: '',
+    seoKeywords: '',
+    ogTitle: '',
+    ogDescription: '',
+    ogImage: '',
+    twitterTitle: '',
+    twitterDescription: '',
+    twitterImage: '',
+    canonicalUrl: '',
+    robots: 'index, follow',
   });
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   const [successMessage, setSuccessMessage] = useState('');
@@ -303,6 +344,63 @@ const LandingPageBuilderInteractive = () => {
 
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
+
+  // Handle mouse down on resize handle
+  const handleMouseDown = useCallback((e: React.MouseEvent) => {
+    e.preventDefault();
+    setIsResizing(true);
+  }, []);
+
+  // Handle mouse move during resize
+  const handleMouseMove = useCallback(
+    (e: MouseEvent) => {
+      if (!isResizing || !containerRef.current) return;
+
+      const containerRect = containerRef.current.getBoundingClientRect();
+      const newWidth = ((e.clientX - containerRect.left) / containerRect.width) * 100;
+
+      // Constrain between 20% and 60%
+      if (newWidth >= 20 && newWidth <= 60) {
+        setLeftPanelWidth(newWidth);
+      }
+    },
+    [isResizing]
+  );
+
+  // Handle mouse up to stop resizing
+  const handleMouseUp = useCallback(() => {
+    setIsResizing(false);
+  }, []);
+
+  // Add event listeners for resize
+  useEffect(() => {
+    if (isResizing) {
+      document.addEventListener('mousemove', handleMouseMove);
+      document.addEventListener('mouseup', handleMouseUp);
+      document.body.style.cursor = 'col-resize';
+      document.body.style.userSelect = 'none';
+    } else {
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+      document.body.style.cursor = '';
+      document.body.style.userSelect = '';
+    }
+
+    return () => {
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+      document.body.style.cursor = '';
+      document.body.style.userSelect = '';
+    };
+  }, [isResizing, handleMouseMove, handleMouseUp]);
+
+  // Toggle preview maximize
+  const togglePreviewMaximize = () => {
+    setIsPreviewMaximized(!isPreviewMaximized);
+    if (!isPreviewMaximized) {
+      showMessage('Preview maximized. Click again to restore.');
+    }
+  };
 
   const handleOnboardingComplete = () => {
     localStorage.setItem('landing-page-builder-visited', 'true');
@@ -399,6 +497,21 @@ const LandingPageBuilderInteractive = () => {
         <div className="flex items-center justify-between gap-4 flex-wrap">
           <div className="flex items-center gap-3">
             <h1 className="text-xl font-bold text-heading">Landing Page Builder</h1>
+            {!isMobile && (
+              <button
+                onClick={togglePreviewMaximize}
+                className="ml-4 px-3 py-1.5 text-sm font-medium text-secondary hover:text-accent hover:bg-accent/10 rounded-md transition-colors duration-250 ease-smooth flex items-center gap-2"
+                title={isPreviewMaximized ? 'Restore split view' : 'Maximize preview'}
+              >
+                <Icon 
+                  name={isPreviewMaximized ? 'ArrowsPointingInIcon' : 'ArrowsPointingOutIcon'} 
+                  size={16} 
+                />
+                <span className="hidden sm:inline">
+                  {isPreviewMaximized ? 'Restore' : 'Maximize Preview'}
+                </span>
+              </button>
+            )}
           </div>
           
           <div className="flex items-center gap-3 flex-wrap">
@@ -423,9 +536,20 @@ const LandingPageBuilderInteractive = () => {
             onExportReact={handleExportReact}
           />
         ) : (
-          <div className="h-full grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6">
+          <div 
+            ref={containerRef}
+            className="h-full flex gap-4 md:gap-6 relative"
+          >
             {/* Left Sidebar - Configuration + Progress */}
-            <div className="lg:col-span-1 space-y-4 overflow-y-auto">
+            <div 
+              className={`space-y-4 overflow-y-auto transition-all duration-300 ease-smooth ${
+                isPreviewMaximized ? 'w-0 opacity-0 overflow-hidden' : ''
+              }`}
+              style={{ 
+                width: isPreviewMaximized ? '0%' : `${leftPanelWidth}%`,
+                minWidth: isPreviewMaximized ? '0' : '300px'
+              }}
+            >
               <ProgressTracker formData={formData} />
               <ConfigurationForm
                 formData={formData}
@@ -436,8 +560,37 @@ const LandingPageBuilderInteractive = () => {
               />
             </div>
             
+            {/* Resize Handle */}
+            {!isPreviewMaximized && (
+              <div
+                onMouseDown={handleMouseDown}
+                className={`w-1 bg-border hover:bg-accent cursor-col-resize transition-colors duration-200 relative group ${
+                  isResizing ? 'bg-accent' : ''
+                }`}
+                style={{ flexShrink: 0 }}
+              >
+                {/* Visual indicator */}
+                <div className="absolute inset-y-0 -left-1 -right-1 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="w-1 h-12 bg-accent rounded-full shadow-md"></div>
+                </div>
+                {/* Tooltip */}
+                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 px-2 py-1 bg-card border border-border rounded text-xs text-primary whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none shadow-md z-10">
+                  Drag to resize
+                </div>
+              </div>
+            )}
+            
             {/* Right Side - Preview */}
-            <div className="lg:col-span-2" data-tour="preview-area">
+            <div 
+              className={`transition-all duration-300 ease-smooth ${
+                isPreviewMaximized ? 'w-full' : ''
+              }`}
+              style={{ 
+                width: isPreviewMaximized ? '100%' : `${100 - leftPanelWidth}%`,
+                minWidth: isPreviewMaximized ? 'auto' : '400px'
+              }}
+              data-tour="preview-area"
+            >
               <PreviewArea formData={formData} />
             </div>
           </div>

@@ -324,7 +324,7 @@ const MinimalTemplate = ({ formData }: TemplateProps) => {
             <p className={`${fontSizes.subheading} text-muted-foreground text-center mb-10 sm:mb-14 md:mb-16 lg:mb-20 max-w-2xl mx-auto px-4 leading-relaxed animate-fade-in-up`} style={{ animationDelay: '200ms' }}>
               Get started in simple steps
             </p>
-            <div className={`grid grid-cols-1 ${formData.howItWorks.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-3'} gap-8 sm:gap-10 md:gap-12 lg:gap-16`}>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10 md:gap-12 lg:gap-16">
               {formData.howItWorks.map((item, index) => (
                 <div key={item.id} className="relative text-center animate-fade-in-up" style={{ animationDelay: `${index * 300}ms` }}>
                   <div
@@ -364,7 +364,7 @@ const MinimalTemplate = ({ formData }: TemplateProps) => {
             <h2 className={`font-heading ${fontSizes.heading} font-light text-primary text-center mb-8 sm:mb-12 lg:mb-16 animate-fade-in-up`}>
               Our Impact in Numbers
             </h2>
-            <div className={`grid ${formData.statistics.length === 3 ? 'grid-cols-1 sm:grid-cols-3' : 'grid-cols-2 md:grid-cols-4'} gap-6 sm:gap-8 lg:gap-10 divide-x divide-border`}>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 lg:gap-10 divide-x divide-border">
               {formData.statistics.map((stat, index) => (
                 <div key={stat.id} className="text-center px-4 animate-fade-in-up" style={{ animationDelay: `${index * 400}ms` }}>
                   <div
@@ -482,7 +482,7 @@ const MinimalTemplate = ({ formData }: TemplateProps) => {
             <p className={`${fontSizes.subheading} text-muted-foreground text-center mb-10 sm:mb-14 md:mb-16 lg:mb-20 max-w-2xl mx-auto px-4 leading-relaxed animate-fade-in-up`} style={{ animationDelay: '200ms' }}>
               Join thousands of satisfied customers worldwide
             </p>
-            <div className={`grid grid-cols-1 ${formData.testimonials.length === 2 ? 'md:grid-cols-2' : 'md:grid-cols-2 lg:grid-cols-3'} gap-6 sm:gap-7 md:gap-8 lg:gap-10`}>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 md:gap-8 lg:gap-10">
               {formData.testimonials.map((testimonial, index) => (
                 <div
                   key={testimonial.id}

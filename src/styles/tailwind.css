@@ -65,6 +65,12 @@
     --radius-md: 12px;
     --radius-lg: 18px;
     --radius-xl: 24px;
+    
+    /* Scrollbar */
+    --scrollbar-width: 10px;
+    --scrollbar-track: #F1F5F9; /*slate-100*/
+    --scrollbar-thumb: #CBD5E1; /*slate-300*/
+    --scrollbar-thumb-hover: #94A3B8; /*slate-400*/
   }
 
   * {
@@ -78,6 +84,44 @@
 
   h1, h2, h3, h4, h5, h6 {
     @apply font-heading;
+  }
+
+  /* Modern Custom Scrollbar Styles */
+  /* For WebKit browsers (Chrome, Safari, Edge) */
+  ::-webkit-scrollbar {
+    width: var(--scrollbar-width);
+    height: var(--scrollbar-width);
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+    border-radius: 100px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 100px;
+    border: 2px solid var(--scrollbar-track);
+    transition: background 0.2s ease;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--scrollbar-thumb-hover);
+  }
+
+  ::-webkit-scrollbar-thumb:active {
+    background: var(--color-accent);
+  }
+
+  /* For Firefox */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  /* Smooth scrolling behavior */
+  html {
+    scroll-behavior: smooth;
   }
 }
 
