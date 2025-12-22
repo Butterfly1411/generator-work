@@ -69,47 +69,242 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
   const fontSizes = getFontSizeClasses();
   const fontFamily = getFontFamily();
 
+  const renderNavbar = () => {
+    if (!formData.enabledSections?.navbar) return null;
+
+    const navLinks = ['Features', 'Pricing', 'About', 'Contact'];
+
+    switch (formData.navbarVariant) {
+      case 'centered':
+        return (
+          <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col items-center py-4 gap-4">
+                {formData.logoUrl && (
+                  <img
+                    src={formData.logoUrl}
+                    alt={`${formData.companyName || 'Company'} logo`}
+                    className="h-10 w-auto object-contain"
+                  />
+                )}
+                <div className="flex items-center gap-6">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link}
+                      href={`#${link.toLowerCase()}`}
+                      className="font-body text-sm text-primary hover:text-accent transition-colors duration-250 ease-smooth"
+                    >
+                      {link}
+                    </a>
+                  ))}
+                  <button
+                    className="px-4 py-2 rounded-md text-white font-body text-sm font-medium hover:opacity-90 transition-opacity duration-250 ease-smooth"
+                    style={{ backgroundColor: formData.primaryColor || '#F97316' }}
+                  >
+                    {formData.ctaButtonText || 'Get Started'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </nav>
+        );
+
+      case 'minimal':
+        return (
+          <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+              <div className="flex items-center justify-between">
+                {formData.logoUrl && (
+                  <img
+                    src={formData.logoUrl}
+                    alt={`${formData.companyName || 'Company'} logo`}
+                    className="h-8 w-auto object-contain"
+                  />
+                )}
+                <button
+                  className="px-6 py-2 rounded-md text-white font-body text-sm font-medium hover:opacity-90 transition-opacity duration-250 ease-smooth"
+                  style={{ backgroundColor: formData.primaryColor || '#F97316' }}
+                >
+                  {formData.ctaButtonText || 'Get Started'}
+                </button>
+              </div>
+            </div>
+          </nav>
+        );
+
+      case 'sidebar':
+        return (
+          <>
+            <div className="hidden lg:block fixed left-0 top-0 h-screen w-64 bg-white border-r border-border z-50 overflow-y-auto">
+              <div className="p-6 space-y-8">
+                {formData.logoUrl && (
+                  <img
+                    src={formData.logoUrl}
+                    alt={`${formData.companyName || 'Company'} logo`}
+                    className="h-12 w-auto object-contain"
+                  />
+                )}
+                <nav className="space-y-4">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link}
+                      href={`#${link.toLowerCase()}`}
+                      className="block font-body text-sm text-primary hover:text-accent transition-colors duration-250 ease-smooth py-2"
+                    >
+                      {link}
+                    </a>
+                  ))}
+                </nav>
+                <button
+                  className="w-full px-4 py-3 rounded-md text-white font-body text-sm font-medium hover:opacity-90 transition-opacity duration-250 ease-smooth"
+                  style={{ backgroundColor: formData.primaryColor || '#F97316' }}
+                >
+                  {formData.ctaButtonText || 'Get Started'}
+                </button>
+              </div>
+            </div>
+            <div className="lg:pl-64">{/* Content wrapper for sidebar layout */}</div>
+          </>
+        );
+
+      default: // classic
+        return (
+          <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-border">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex items-center justify-between h-16">
+                <div className="flex items-center gap-8">
+                  {formData.logoUrl && (
+                    <img
+                      src={formData.logoUrl}
+                      alt={`${formData.companyName || 'Company'} logo`}
+                      className="h-10 w-auto object-contain"
+                    />
+                  )}
+                  <div className="hidden md:flex items-center gap-6">
+                    {navLinks.map((link) => (
+                      <a
+                        key={link}
+                        href={`#${link.toLowerCase()}`}
+                        className="font-body text-sm text-primary hover:text-accent transition-colors duration-250 ease-smooth"
+                      >
+                        {link}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+                <button
+                  className="px-4 py-2 rounded-md text-white font-body text-sm font-medium hover:opacity-90 transition-opacity duration-250 ease-smooth"
+                  style={{ backgroundColor: formData.primaryColor || '#F97316' }}
+                >
+                  {formData.ctaButtonText || 'Get Started'}
+                </button>
+              </div>
+            </div>
+          </nav>
+        );
+    }
+  };
+
+  const renderHero = () => {
+    if (!formData.enabledSections?.hero) return null;
+
+    const heroContent = (
+      <>
+        <h1 className={`font-heading ${fontSizes.hero} font-bold text-white mb-4 sm:mb-6 md:mb-8 leading-tight`}>
+          {formData.title || 'Your Amazing Product Title'}
+        </h1>
+        <p className={`${fontSizes.heroSub} text-white/95 mb-8 sm:mb-10 md:mb-12 max-w-3xl leading-relaxed`}>
+          {formData.subtitle || 'Create stunning landing pages in minutes without any coding knowledge.'}
+        </p>
+        <button
+          className={`px-8 sm:px-10 md:px-12 lg:px-14 py-3.5 sm:py-4 rounded-lg bg-white ${fontSizes.body} font-semibold hover:bg-white/95 transition-all duration-250 ease-smooth shadow-warm-lg`}
+          style={{ color: formData.primaryColor || '#F97316' }}
+        >
+          {formData.ctaButtonText || 'Get Started'}
+        </button>
+      </>
+    );
+
+    switch (formData.heroVariant) {
+      case 'split':
+        return (
+          <section className="py-16 sm:py-20 md:py-24 lg:py-32 px-4 sm:px-6 lg:px-8">
+            <div className="max-w-7xl mx-auto">
+              <div className="grid md:grid-cols-2 gap-12 items-center">
+                <div className="text-left">
+                  {heroContent}
+                </div>
+                <div className="relative h-[300px] md:h-[500px] rounded-2xl overflow-hidden bg-muted">
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <Icon name="PhotoIcon" size={80} className="text-muted-foreground" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        );
+
+      case 'fullscreen':
+        return (
+          <section
+            className="relative min-h-screen flex items-center justify-center px-4 sm:px-6 lg:px-8 text-center"
+            style={{ backgroundColor: formData.primaryColor || '#F97316' }}
+          >
+            <div className="absolute inset-0 bg-black/30"></div>
+            <div className="relative z-10 max-w-5xl mx-auto">
+              {heroContent}
+            </div>
+          </section>
+        );
+
+      case 'video':
+        return (
+          <section className="relative py-24 sm:py-32 md:py-40 lg:py-48 px-4 sm:px-6 lg:px-8 text-center overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-br from-black to-gray-900">
+              <div className="absolute inset-0 opacity-20">
+                <div className="w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMzRjMC0yLjIwOS0xLjc5MS00LTQtNHMtNCAxLjc5MS00IDQgMS43OTEgNCA0IDQgNC0xLjc5MSA0LTR6bTAtMjhjMC0yLjIwOS0xLjc5MS00LTQtNHMtNCAxLjc5MS00IDQgMS43OTEgNCA0IDQgNC0xLjc5MSA0LTR6TTYgMzRjMC0yLjIwOS0xLjc5MS00LTQtNHMtNCAxLjc5MS00IDQgMS43OTEgNCA0IDQgNC0xLjc5MSA0LTR6Ii8+PC9nPjwvZz48L3N2Zz4=')]"></div>
+              </div>
+            </div>
+            <div className="relative z-10 max-w-5xl mx-auto">
+              {heroContent}
+            </div>
+          </section>
+        );
+
+      default: // centered
+        return (
+          <section
+            className="relative py-16 sm:py-20 md:py-24 lg:py-32 px-4 sm:px-6 lg:px-8 text-center overflow-hidden"
+            style={{ backgroundColor: formData.primaryColor || '#F97316' }}
+          >
+            <div className="absolute inset-0 opacity-10">
+              <div className="absolute top-0 left-0 w-48 h-48 sm:w-64 sm:h-64 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+              <div className="absolute bottom-0 right-0 w-64 h-64 sm:w-96 sm:h-96 bg-white rounded-full translate-x-1/2 translate-y-1/2"></div>
+            </div>
+            <div className="max-w-5xl mx-auto relative z-10">
+              {formData.logoUrl && (
+                <div className="mb-6 sm:mb-8 flex justify-center">
+                  <img
+                    src={formData.logoUrl}
+                    alt={`${formData.companyName || 'Company'} logo`}
+                    className="h-12 sm:h-16 md:h-20 lg:h-24 w-auto object-contain drop-shadow-lg"
+                  />
+                </div>
+              )}
+              {heroContent}
+            </div>
+          </section>
+        );
+    }
+  };
+
   return (
     <div className={`bg-white ${fontFamily}`}>
-      {/* Hero Section - Bold & Modern */}
-      <section
-        className="relative py-16 sm:py-20 md:py-24 lg:py-32 px-4 sm:px-6 lg:px-8 text-center overflow-hidden"
-        style={{ backgroundColor: formData.primaryColor || '#F97316' }}
-      >
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-0 left-0 w-48 h-48 sm:w-64 sm:h-64 bg-white rounded-full -translate-x-1/2 -translate-y-1/2"></div>
-          <div className="absolute bottom-0 right-0 w-64 h-64 sm:w-96 sm:h-96 bg-white rounded-full translate-x-1/2 translate-y-1/2"></div>
-        </div>
-        
-        <div className="max-w-5xl mx-auto relative z-10">
-          {formData.logoUrl && (
-            <div className="mb-6 sm:mb-8 flex justify-center">
-              <img
-                src={formData.logoUrl}
-                alt={`${formData.companyName || 'Company'} logo`}
-                className="h-12 sm:h-16 md:h-20 lg:h-24 w-auto object-contain drop-shadow-lg"
-              />
-            </div>
-          )}
-          
-          <h1 className={`font-heading ${fontSizes.hero} font-bold text-white mb-4 sm:mb-6 md:mb-8 leading-tight`}>
-            {formData.title || 'Your Amazing Product Title'}
-          </h1>
-          <p className={`${fontSizes.heroSub} text-white/95 mb-8 sm:mb-10 md:mb-12 max-w-3xl mx-auto leading-relaxed px-2`}>
-            {formData.subtitle ||
-              'Create stunning landing pages in minutes without any coding knowledge. Professional, responsive, and fully customizable.'}
-          </p>
-          <button
-            className={`px-8 sm:px-10 md:px-12 lg:px-14 py-3.5 sm:py-4 md:py-4.5 rounded-lg bg-white ${fontSizes.body} font-semibold hover:bg-white/95 transition-all duration-250 ease-smooth shadow-warm-lg hover:shadow-warm-xl transform hover:-translate-y-0.5 active:translate-y-0`}
-            style={{ color: formData.primaryColor || '#F97316' }}
-          >
-            {formData.ctaButtonText || 'Get Started'}
-          </button>
-        </div>
-      </section>
+      {renderNavbar()}
+      {renderHero()}
 
-      {/* Services Section - Card Grid with improved mobile responsiveness */}
-      {formData.services?.length > 0 && (
+      {/* Services Section */}
+      {formData.enabledSections?.services && formData.services?.length > 0 && (
         <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-white">
           <div className="max-w-7xl mx-auto">
             <h2 className={`font-heading ${fontSizes.heading} font-bold text-primary text-center mb-3 sm:mb-4 md:mb-5`}>
@@ -147,8 +342,8 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
         </section>
       )}
 
-      {/* Features Section - Two Column */}
-      {formData.features?.length > 0 && (
+      {/* Features Section */}
+      {formData.enabledSections?.features && formData.features?.length > 0 && (
         <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-muted">
           <div className="max-w-7xl mx-auto">
             <h2 className={`font-heading ${fontSizes.heading} font-bold text-primary text-center mb-3 sm:mb-4`}>
@@ -174,8 +369,8 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
         </section>
       )}
 
-      {/* How It Works Section - New comprehensive section */}
-      {formData.howItWorks?.length > 0 && (
+      {/* How It Works Section */}
+      {formData.enabledSections?.howItWorks && formData.howItWorks?.length > 0 && (
         <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-white">
           <div className="max-w-7xl mx-auto">
             <h2 className={`font-heading ${fontSizes.heading} font-bold text-primary text-center mb-3 sm:mb-4 md:mb-5`}>
@@ -210,7 +405,7 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
       )}
 
       {/* Statistics Section */}
-      {formData.statistics?.length > 0 && (
+      {formData.enabledSections?.statistics && formData.statistics?.length > 0 && (
         <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-white">
           <div className="max-w-7xl mx-auto">
             <h2 className={`font-heading ${fontSizes.heading} font-bold text-primary text-center mb-8 sm:mb-12 lg:mb-16`}>
@@ -235,8 +430,8 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
         </section>
       )}
 
-      {/* Pricing Section with improved mobile cards */}
-      {formData.pricing?.length > 0 && (
+      {/* Pricing Section */}
+      {formData.enabledSections?.pricing && formData.pricing?.length > 0 && (
         <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-muted">
           <div className="max-w-7xl mx-auto">
             <h2 className={`font-heading ${fontSizes.heading} font-bold text-primary text-center mb-3 sm:mb-4 md:mb-5`}>
@@ -326,8 +521,8 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
         </section>
       )}
 
-      {/* Testimonials Section - New social proof section */}
-      {formData.testimonials?.length > 0 && (
+      {/* Testimonials Section */}
+      {formData.enabledSections?.testimonials && formData.testimonials?.length > 0 && (
         <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-white">
           <div className="max-w-7xl mx-auto">
             <h2 className={`font-heading ${fontSizes.heading} font-bold text-primary text-center mb-3 sm:mb-4 md:mb-5`}>
@@ -370,8 +565,8 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
         </section>
       )}
 
-      {/* FAQ Section - New comprehensive information section */}
-      {formData.faqs?.length > 0 && (
+      {/* FAQ Section */}
+      {formData.enabledSections?.faqs && formData.faqs?.length > 0 && (
         <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-muted">
           <div className="max-w-4xl mx-auto">
             <h2 className={`font-heading ${fontSizes.heading} font-bold text-primary text-center mb-3 sm:mb-4 md:mb-5`}>
@@ -400,97 +595,101 @@ const ModernTemplate = ({ formData }: TemplateProps) => {
       )}
 
       {/* CTA Section */}
-      <section
-        className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 text-center"
-        style={{ backgroundColor: formData.primaryColor || '#F97316' }}
-      >
-        <div className="max-w-4xl mx-auto">
-          <h2 className={`font-heading ${fontSizes.heading} font-bold text-white mb-3 sm:mb-5`}>
-            Ready to Get Started?
-          </h2>
-          <p className={`${fontSizes.subheading} text-white/95 mb-6 sm:mb-8 lg:mb-10 leading-relaxed px-4`}>
-            Join thousands of businesses creating professional landing pages with our platform
-          </p>
-          <button
-            className={`px-6 sm:px-8 lg:px-10 py-3 sm:py-3.5 lg:py-4 rounded-lg bg-white ${fontSizes.body} font-semibold hover:bg-white/95 transition-all duration-250 ease-smooth shadow-warm-lg hover:shadow-warm-xl transform hover:-translate-y-0.5`}
-            style={{ color: formData.primaryColor || '#F97316' }}
-          >
-            {formData.ctaButtonText || 'Get Started'}
-          </button>
-        </div>
-      </section>
+      {formData.enabledSections?.cta && (
+        <section
+          className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 text-center"
+          style={{ backgroundColor: formData.primaryColor || '#F97316' }}
+        >
+          <div className="max-w-4xl mx-auto">
+            <h2 className={`font-heading ${fontSizes.heading} font-bold text-white mb-3 sm:mb-5`}>
+              Ready to Get Started?
+            </h2>
+            <p className={`${fontSizes.subheading} text-white/95 mb-6 sm:mb-8 lg:mb-10 leading-relaxed px-4`}>
+              Join thousands of businesses creating professional landing pages with our platform
+            </p>
+            <button
+              className={`px-6 sm:px-8 lg:px-10 py-3 sm:py-3.5 lg:py-4 rounded-lg bg-white ${fontSizes.body} font-semibold hover:bg-white/95 transition-all duration-250 ease-smooth shadow-warm-lg`}
+              style={{ color: formData.primaryColor || '#F97316' }}
+            >
+              {formData.ctaButtonText || 'Get Started'}
+            </button>
+          </div>
+        </section>
+      )}
 
       {/* Contact Section */}
-      <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-3xl mx-auto">
-          <h2 className={`font-heading ${fontSizes.heading} font-bold text-primary text-center mb-3 sm:mb-4`}>
-            Get In Touch
-          </h2>
-          <p className={`${fontSizes.subheading} text-muted-foreground text-center mb-8 sm:mb-12 px-4`}>
-            Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
-          </p>
-          <form className="space-y-4 sm:space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+      {formData.enabledSections?.contact && (
+        <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-white">
+          <div className="max-w-3xl mx-auto">
+            <h2 className={`font-heading ${fontSizes.heading} font-bold text-primary text-center mb-3 sm:mb-4`}>
+              Get In Touch
+            </h2>
+            <p className={`${fontSizes.subheading} text-muted-foreground text-center mb-8 sm:mb-12 px-4`}>
+              Have questions? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
+            </p>
+            <form className="space-y-4 sm:space-y-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-6">
+                <div>
+                  <label className="block font-body text-xs sm:text-sm font-medium text-primary mb-2">
+                    Your Name
+                  </label>
+                  <input
+                    type="text"
+                    className="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg border border-input focus:outline-none focus:ring-2 focus:ring-offset-2 font-body text-sm sm:text-base text-primary"
+                    style={{ '--tw-ring-color': formData.primaryColor || '#F97316' } as any}
+                    placeholder="John Doe"
+                  />
+                </div>
+                <div>
+                  <label className="block font-body text-xs sm:text-sm font-medium text-primary mb-2">
+                    Email Address
+                  </label>
+                  <input
+                    type="email"
+                    className="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg border border-input focus:outline-none focus:ring-2 focus:ring-offset-2 font-body text-sm sm:text-base text-primary"
+                    style={{ '--tw-ring-color': formData.primaryColor || '#F97316' } as any}
+                    placeholder="john@example.com"
+                  />
+                </div>
+              </div>
               <div>
                 <label className="block font-body text-xs sm:text-sm font-medium text-primary mb-2">
-                  Your Name
+                  Phone Number
                 </label>
                 <input
-                  type="text"
+                  type="tel"
                   className="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg border border-input focus:outline-none focus:ring-2 focus:ring-offset-2 font-body text-sm sm:text-base text-primary"
                   style={{ '--tw-ring-color': formData.primaryColor || '#F97316' } as any}
-                  placeholder="John Doe"
+                  placeholder="+1 (555) 000-0000"
                 />
               </div>
               <div>
                 <label className="block font-body text-xs sm:text-sm font-medium text-primary mb-2">
-                  Email Address
+                  Your Message
                 </label>
-                <input
-                  type="email"
-                  className="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg border border-input focus:outline-none focus:ring-2 focus:ring-offset-2 font-body text-sm sm:text-base text-primary"
+                <textarea
+                  rows={5}
+                  className="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg border border-input focus:outline-none focus:ring-2 focus:ring-offset-2 font-body text-sm sm:text-base text-primary resize-none"
                   style={{ '--tw-ring-color': formData.primaryColor || '#F97316' } as any}
-                  placeholder="john@example.com"
+                  placeholder="Tell us about your project..."
                 />
               </div>
-            </div>
-            <div>
-              <label className="block font-body text-xs sm:text-sm font-medium text-primary mb-2">
-                Phone Number
-              </label>
-              <input
-                type="tel"
-                className="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg border border-input focus:outline-none focus:ring-2 focus:ring-offset-2 font-body text-sm sm:text-base text-primary"
-                style={{ '--tw-ring-color': formData.primaryColor || '#F97316' } as any}
-                placeholder="+1 (555) 000-0000"
-              />
-            </div>
-            <div>
-              <label className="block font-body text-xs sm:text-sm font-medium text-primary mb-2">
-                Your Message
-              </label>
-              <textarea
-                rows={5}
-                className="w-full px-3 sm:px-4 py-2 sm:py-3 rounded-lg border border-input focus:outline-none focus:ring-2 focus:ring-offset-2 font-body text-sm sm:text-base text-primary resize-none"
-                style={{ '--tw-ring-color': formData.primaryColor || '#F97316' } as any}
-                placeholder="Tell us about your project..."
-              />
-            </div>
-            <button
-              type="button"
-              className={`w-full px-6 sm:px-8 py-3 sm:py-4 rounded-lg text-white font-body text-sm sm:text-base font-semibold hover:opacity-90 transition-all duration-250 ease-smooth shadow-warm-md`}
-              style={{ backgroundColor: formData.primaryColor || '#F97316' }}
-            >
-              Send Message
-            </button>
-            {formData.telegramBotToken && formData.telegramChannelId && (
-              <p className={`${fontSizes.small} text-center font-caption text-muted-foreground`}>
-                Your message will be sent directly to our Telegram channel
-              </p>
-            )}
-          </form>
-        </div>
-      </section>
+              <button
+                type="button"
+                className={`w-full px-6 sm:px-8 py-3 sm:py-4 rounded-lg text-white font-body text-sm sm:text-base font-semibold hover:opacity-90 transition-all duration-250 ease-smooth shadow-warm-md`}
+                style={{ backgroundColor: formData.primaryColor || '#F97316' }}
+              >
+                Send Message
+              </button>
+              {formData.telegramBotToken && formData.telegramChannelId && (
+                <p className={`${fontSizes.small} text-center font-caption text-muted-foreground`}>
+                  Your message will be sent directly to our Telegram channel
+                </p>
+              )}
+            </form>
+          </div>
+        </section>
+      )}
 
       {/* Footer */}
       <footer className="py-6 sm:py-8 lg:py-10 px-4 sm:px-6 lg:px-8 bg-primary text-center border-t border-border">

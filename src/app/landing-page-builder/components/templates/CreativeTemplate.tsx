@@ -7,82 +7,6 @@ interface TemplateProps {
   formData: FormData;
 }
 
-// ========================================
-// MOCK DATA CONSTANTS - DO NOT REMOVE
-// ========================================
-
-// Mock data for How It Works section
-const howItWorks = [
-  {
-    step: '1',
-    title: 'Sign Up',
-    description: 'Create your account in seconds and get started with our platform',
-  },
-  {
-    step: '2',
-    title: 'Customize',
-    description: 'Choose your template and customize it to match your brand',
-  },
-  {
-    step: '3',
-    title: 'Launch',
-    description: 'Publish your landing page and start converting visitors',
-  },
-];
-
-// Mock data for Statistics section
-const statistics = [
-  { value: '10K+', label: 'Active Users' },
-  { value: '50K+', label: 'Projects Created' },
-  { value: '98%', label: 'Satisfaction Rate' },
-  { value: '24/7', label: 'Support' },
-];
-
-// Mock data for Testimonials section
-const testimonials = [
-  {
-    rating: 5,
-    content: 'This platform transformed how we create landing pages. The results have been incredible!',
-    name: 'Sarah Johnson',
-    role: 'Marketing Director',
-    company: 'TechCorp',
-  },
-  {
-    rating: 5,
-    content: 'Easy to use, powerful features, and excellent support. Highly recommended!',
-    name: 'Michael Chen',
-    role: 'CEO',
-    company: 'StartupXYZ',
-  },
-  {
-    rating: 5,
-    content: 'The best landing page builder we\'ve used. It saves us hours of development time.',
-    name: 'Emily Davis',
-    role: 'Product Manager',
-    company: 'Innovation Labs',
-  },
-];
-
-// Mock data for FAQ section
-const faqs = [
-  {
-    question: 'How do I get started?',
-    answer: 'Simply sign up for an account, choose a template, and start customizing. Our intuitive editor makes it easy to create professional landing pages in minutes.',
-  },
-  {
-    question: 'Can I use my own domain?',
-    answer: 'Yes! You can connect your custom domain to any landing page you create. We support all major domain providers and offer detailed setup guides.',
-  },
-  {
-    question: 'What kind of support do you offer?',
-    answer: 'We provide 24/7 customer support via email and live chat. Our team is always ready to help you with any questions or issues you might encounter.',
-  },
-  {
-    question: 'Is there a free trial?',
-    answer: 'Yes, we offer a 14-day free trial with full access to all features. No credit card required to start your trial.',
-  },
-];
-
 const CreativeTemplate = ({ formData }: TemplateProps) => {
   const getFontSizeClasses = () => {
     switch (formData.fontSize) {
@@ -145,17 +69,139 @@ const CreativeTemplate = ({ formData }: TemplateProps) => {
   const fontSizes = getFontSizeClasses();
   const fontFamily = getFontFamily();
 
-  return (
-    <div className={`bg-gradient-to-br from-purple-50 via-pink-50 to-orange-50 ${fontFamily}`}>
-      {/* Hero Section - Creative & Artistic */}
-      <section className="relative py-16 sm:py-20 md:py-24 lg:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        <div 
-          className="absolute inset-0 opacity-5"
-          style={{
-            backgroundImage: `repeating-linear-gradient(45deg, ${formData.primaryColor || '#F97316'} 0, ${formData.primaryColor || '#F97316'} 1px, transparent 0, transparent 50%)`,
-            backgroundSize: '10px 10px',
-          }}
-        />
+  const renderNavbar = () => {
+    if (!formData.enabledSections?.navbar) return null;
+
+    const navLinks = ['Features', 'Pricing', 'About', 'Contact'];
+
+    switch (formData.navbarVariant) {
+      case 'centered':
+        return (
+          <nav className="sticky top-0 z-50 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col items-center py-4 gap-4">
+                {formData.logoUrl && (
+                  <img
+                    src={formData.logoUrl}
+                    alt={`${formData.companyName || 'Company'} logo`}
+                    className="h-10 w-auto object-contain brightness-0 invert"
+                  />
+                )}
+                <div className="flex items-center gap-6">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link}
+                      href={`#${link.toLowerCase()}`}
+                      className="font-body text-sm hover:text-white/80 transition-colors duration-250"
+                    >
+                      {link}
+                    </a>
+                  ))}
+                  <button className="px-4 py-2 rounded-full bg-white text-purple-600 font-body text-sm font-medium hover:bg-white/90 transition-opacity">
+                    {formData.ctaButtonText || 'Get Started'}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </nav>
+        );
+
+      case 'minimal':
+        return (
+          <nav className="sticky top-0 z-50 bg-white/95 backdrop-blur-sm">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+              <div className="flex items-center justify-between">
+                {formData.logoUrl && (
+                  <img
+                    src={formData.logoUrl}
+                    alt={`${formData.companyName || 'Company'} logo`}
+                    className="h-8 w-auto object-contain"
+                  />
+                )}
+                <button
+                  className="px-6 py-2 rounded-full text-white font-body text-sm font-medium hover:opacity-90"
+                  style={{ background: `linear-gradient(135deg, ${formData.primaryColor || '#F97316'}, #ec4899)` }}
+                >
+                  {formData.ctaButtonText || 'Get Started'}
+                </button>
+              </div>
+            </div>
+          </nav>
+        );
+
+      case 'sidebar':
+        return (
+          <>
+            <div className="hidden lg:block fixed left-0 top-0 h-screen w-64 bg-gradient-to-b from-purple-600 to-pink-600 text-white z-50 overflow-y-auto">
+              <div className="p-6 space-y-8">
+                {formData.logoUrl && (
+                  <img
+                    src={formData.logoUrl}
+                    alt={`${formData.companyName || 'Company'} logo`}
+                    className="h-12 w-auto object-contain brightness-0 invert"
+                  />
+                )}
+                <nav className="space-y-4">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link}
+                      href={`#${link.toLowerCase()}`}
+                      className="block font-body text-sm hover:text-white/80 transition-colors py-2"
+                    >
+                      {link}
+                    </a>
+                  ))}
+                </nav>
+                <button className="w-full px-4 py-3 rounded-full bg-white text-purple-600 font-body text-sm font-medium hover:bg-white/90">
+                  {formData.ctaButtonText || 'Get Started'}
+                </button>
+              </div>
+            </div>
+            <div className="lg:pl-64">{/* Content wrapper */}</div>
+          </>
+        );
+
+      default: // classic
+        return (
+          <nav className="sticky top-0 z-50 bg-gradient-to-r from-purple-600 to-pink-600 text-white">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex items-center justify-between h-16">
+                <div className="flex items-center gap-8">
+                  {formData.logoUrl && (
+                    <img
+                      src={formData.logoUrl}
+                      alt={`${formData.companyName || 'Company'} logo`}
+                      className="h-10 w-auto object-contain brightness-0 invert"
+                    />
+                  )}
+                  <div className="hidden md:flex items-center gap-6">
+                    {navLinks.map((link) => (
+                      <a
+                        key={link}
+                        href={`#${link.toLowerCase()}`}
+                        className="font-body text-sm hover:text-white/80 transition-colors"
+                      >
+                        {link}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+                <button className="px-4 py-2 rounded-full bg-white text-purple-600 font-body text-sm font-medium hover:bg-white/90">
+                  {formData.ctaButtonText || 'Get Started'}
+                </button>
+              </div>
+            </div>
+          </nav>
+        );
+    }
+  };
+
+  const renderHero = () => {
+    if (!formData.enabledSections?.hero) return null;
+
+    return (
+      <section className="relative py-20 sm:py-24 md:py-32 px-4 sm:px-6 lg:px-8 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-purple-600 via-pink-600 to-orange-500"></div>
         
         <div className="max-w-5xl mx-auto relative z-10 text-center">
           {formData.logoUrl && (
@@ -184,9 +230,16 @@ const CreativeTemplate = ({ formData }: TemplateProps) => {
           </button>
         </div>
       </section>
+    );
+  };
 
-      {/* Services Section - Staggered Cards with improved responsiveness */}
-      {formData.services?.length > 0 && (
+  return (
+    <div className={`bg-white ${fontFamily}`}>
+      {renderNavbar()}
+      {renderHero()}
+      
+      {/* Wrap all sections with visibility checks */}
+      {formData.enabledSections?.services && formData.services?.length > 0 && (
         <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-white">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-10 sm:mb-14 md:mb-16 lg:mb-20">
@@ -238,7 +291,7 @@ const CreativeTemplate = ({ formData }: TemplateProps) => {
       )}
 
       {/* Features Section - Grid with Icons */}
-      {formData.features?.length > 0 && (
+      {formData.enabledSections?.features && formData.features?.length > 0 && (
         <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-8 sm:mb-12 lg:mb-16">
@@ -279,7 +332,7 @@ const CreativeTemplate = ({ formData }: TemplateProps) => {
       )}
 
       {/* How It Works Section */}
-      {formData.howItWorks?.length > 0 && (
+      {formData.enabledSections?.howItWorks && formData.howItWorks?.length > 0 && (
         <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             <h2 className={`font-heading ${fontSizes.heading} font-bold text-primary text-center mb-3 sm:mb-4 md:mb-5`}>
@@ -314,7 +367,7 @@ const CreativeTemplate = ({ formData }: TemplateProps) => {
       )}
 
       {/* Statistics Section */}
-      {formData.statistics?.length > 0 && (
+      {formData.enabledSections?.statistics && formData.statistics?.length > 0 && (
         <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-white to-gray-50">
           <div className="max-w-7xl mx-auto">
             <h2 className={`font-heading ${fontSizes.heading} font-bold text-primary text-center mb-8 sm:mb-12 lg:mb-16`}>
@@ -340,7 +393,7 @@ const CreativeTemplate = ({ formData }: TemplateProps) => {
       )}
 
       {/* Pricing Section with improved mobile responsiveness */}
-      {formData.pricing?.length > 0 && (
+      {formData.enabledSections?.pricing && formData.pricing?.length > 0 && (
         <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             <div className="text-center mb-10 sm:mb-14 md:mb-16 lg:mb-20">
@@ -438,7 +491,7 @@ const CreativeTemplate = ({ formData }: TemplateProps) => {
       )}
 
       {/* Testimonials Section */}
-      {formData.testimonials?.length > 0 && (
+      {formData.enabledSections?.testimonials && formData.testimonials?.length > 0 && (
         <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8">
           <div className="max-w-7xl mx-auto">
             <h2 className={`font-heading ${fontSizes.heading} font-bold text-primary text-center mb-3 sm:mb-4 md:mb-5`}>
@@ -482,7 +535,7 @@ const CreativeTemplate = ({ formData }: TemplateProps) => {
       )}
 
       {/* FAQ Section */}
-      {formData.faqs?.length > 0 && (
+      {formData.enabledSections?.faqs && formData.faqs?.length > 0 && (
         <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-white to-gray-50">
           <div className="max-w-4xl mx-auto">
             <h2 className={`font-heading ${fontSizes.heading} font-bold text-primary text-center mb-3 sm:mb-4 md:mb-5`}>

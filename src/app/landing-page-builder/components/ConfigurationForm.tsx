@@ -31,7 +31,7 @@ const ConfigurationForm = ({
   const [isHydrated, setIsHydrated] = useState(false);
   const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
-  const [activeSection, setActiveSection] = useState<'basic' | 'branding' | 'services' | 'features' | 'pricing' | 'how-it-works' | 'statistics' | 'testimonials' | 'faqs' | 'telegram'>('basic');
+  const [activeSection, setActiveSection] = useState<'basic' | 'branding' | 'layout' | 'sections' | 'services' | 'features' | 'pricing' | 'how-it-works' | 'statistics' | 'testimonials' | 'faqs' | 'telegram'>('basic');
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -356,6 +356,8 @@ const ConfigurationForm = ({
         {[
           { key: 'basic', label: 'Basic', icon: 'InformationCircleIcon' },
           { key: 'branding', label: 'Branding', icon: 'SwatchIcon' },
+          { key: 'layout', label: 'Layout & Variants', icon: 'Squares2X2Icon' },
+          { key: 'sections', label: 'Section Control', icon: 'AdjustmentsHorizontalIcon' },
           { key: 'services', label: 'Services', icon: 'BriefcaseIcon' },
           { key: 'features', label: 'Features', icon: 'SparklesIcon' },
           { key: 'pricing', label: 'Pricing', icon: 'CurrencyDollarIcon' },
@@ -697,7 +699,305 @@ const ConfigurationForm = ({
                 ))}
               </div>
             </div>
+
+            <div>
+              <h3 className="font-heading text-lg font-semibold text-primary mb-3">Navbar Variants</h3>
+              <p className="font-body text-sm text-muted-foreground mb-4">
+                Choose the navigation bar style that best fits your brand
+              </p>
+              <div className="grid grid-cols-1 gap-3">
+                {[
+                  { value: 'classic', label: 'Classic', description: 'Traditional horizontal navbar with logo and links', icon: 'Bars3Icon' },
+                  { value: 'centered', label: 'Centered', description: 'Logo and navigation centered for modern look', icon: 'Bars3CenterLeftIcon' },
+                  { value: 'minimal', label: 'Minimal', description: 'Clean design with essential elements only', icon: 'MinusIcon' },
+                  { value: 'sidebar', label: 'Sidebar', description: 'Vertical navigation panel for comprehensive menus', icon: 'Bars3BottomLeftIcon' },
+                ].map((variant) => (
+                  <button
+                    key={variant.value}
+                    onClick={() => handleInputChange('navbarVariant', variant.value)}
+                    className={`flex items-start gap-3 p-4 rounded-lg border-2 transition-all duration-250 ease-smooth ${
+                      formData.navbarVariant === variant.value
+                        ? 'border-accent bg-accent/5'
+                        : 'border-border hover:border-accent/50'
+                    }`}
+                  >
+                    <div
+                      className={`flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-md ${
+                        formData.navbarVariant === variant.value
+                          ? 'bg-accent text-white'
+                          : 'bg-muted text-secondary'
+                      }`}
+                    >
+                      <Icon name={variant.icon as any} size={20} />
+                    </div>
+                    <div className="flex-1 text-left">
+                      <span
+                        className={`block font-body text-sm font-medium mb-1 ${
+                          formData.navbarVariant === variant.value ? 'text-accent' : 'text-primary'
+                        }`}
+                      >
+                        {variant.label}
+                      </span>
+                      <span className="block font-caption text-xs text-muted-foreground">
+                        {variant.description}
+                      </span>
+                    </div>
+                    {formData.navbarVariant === variant.value && (
+                      <Icon name="CheckCircleIcon" size={20} className="text-accent flex-shrink-0" />
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="font-heading text-lg font-semibold text-primary mb-3">Hero Section Variants</h3>
+              <p className="font-body text-sm text-muted-foreground mb-4">
+                Select the hero section layout that makes the best first impression
+              </p>
+              <div className="grid grid-cols-1 gap-3">
+                {[
+                  { value: 'centered', label: 'Centered', description: 'Classic centered hero with title and CTA button', icon: 'RectangleStackIcon' },
+                  { value: 'split', label: 'Split Screen', description: 'Content on one side, image/visual on the other', icon: 'ViewColumnsIcon' },
+                  { value: 'fullscreen', label: 'Fullscreen', description: 'Full viewport hero with background image overlay', icon: 'Square3Stack3DIcon' },
+                  { value: 'video', label: 'Video Background', description: 'Hero with video background for dynamic impact', icon: 'VideoCameraIcon' },
+                ].map((variant) => (
+                  <button
+                    key={variant.value}
+                    onClick={() => handleInputChange('heroVariant', variant.value)}
+                    className={`flex items-start gap-3 p-4 rounded-lg border-2 transition-all duration-250 ease-smooth ${
+                      formData.heroVariant === variant.value
+                        ? 'border-accent bg-accent/5'
+                        : 'border-border hover:border-accent/50'
+                    }`}
+                  >
+                    <div
+                      className={`flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-md ${
+                        formData.heroVariant === variant.value
+                          ? 'bg-accent text-white'
+                          : 'bg-muted text-secondary'
+                      }`}
+                    >
+                      <Icon name={variant.icon as any} size={20} />
+                    </div>
+                    <div className="flex-1 text-left">
+                      <span
+                        className={`block font-body text-sm font-medium mb-1 ${
+                          formData.heroVariant === variant.value ? 'text-accent' : 'text-primary'
+                        }`}
+                      >
+                        {variant.label}
+                      </span>
+                      <span className="block font-caption text-xs text-muted-foreground">
+                        {variant.description}
+                      </span>
+                    </div>
+                    {formData.heroVariant === variant.value && (
+                      <Icon name="CheckCircleIcon" size={20} className="text-accent flex-shrink-0" />
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
           </>
+        )}
+
+        {activeSection === 'layout' && (
+          <>
+            <div>
+              <h3 className="font-heading text-lg font-semibold text-primary mb-3">Navbar Variants</h3>
+              <p className="font-body text-sm text-muted-foreground mb-4">
+                Choose the navigation bar style that best fits your brand
+              </p>
+              <div className="grid grid-cols-1 gap-3">
+                {[
+                  { value: 'classic', label: 'Classic', description: 'Traditional horizontal navbar with logo and links', icon: 'Bars3Icon' },
+                  { value: 'centered', label: 'Centered', description: 'Logo and navigation centered for modern look', icon: 'Bars3CenterLeftIcon' },
+                  { value: 'minimal', label: 'Minimal', description: 'Clean design with essential elements only', icon: 'MinusIcon' },
+                  { value: 'sidebar', label: 'Sidebar', description: 'Vertical navigation panel for comprehensive menus', icon: 'Bars3BottomLeftIcon' },
+                ].map((variant) => (
+                  <button
+                    key={variant.value}
+                    onClick={() => handleInputChange('navbarVariant', variant.value)}
+                    className={`flex items-start gap-3 p-4 rounded-lg border-2 transition-all duration-250 ease-smooth ${
+                      formData.navbarVariant === variant.value
+                        ? 'border-accent bg-accent/5'
+                        : 'border-border hover:border-accent/50'
+                    }`}
+                  >
+                    <div
+                      className={`flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-md ${
+                        formData.navbarVariant === variant.value
+                          ? 'bg-accent text-white'
+                          : 'bg-muted text-secondary'
+                      }`}
+                    >
+                      <Icon name={variant.icon as any} size={20} />
+                    </div>
+                    <div className="flex-1 text-left">
+                      <span
+                        className={`block font-body text-sm font-medium mb-1 ${
+                          formData.navbarVariant === variant.value ? 'text-accent' : 'text-primary'
+                        }`}
+                      >
+                        {variant.label}
+                      </span>
+                      <span className="block font-caption text-xs text-muted-foreground">
+                        {variant.description}
+                      </span>
+                    </div>
+                    {formData.navbarVariant === variant.value && (
+                      <Icon name="CheckCircleIcon" size={20} className="text-accent flex-shrink-0" />
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <h3 className="font-heading text-lg font-semibold text-primary mb-3">Hero Section Variants</h3>
+              <p className="font-body text-sm text-muted-foreground mb-4">
+                Select the hero section layout that makes the best first impression
+              </p>
+              <div className="grid grid-cols-1 gap-3">
+                {[
+                  { value: 'centered', label: 'Centered', description: 'Classic centered hero with title and CTA button', icon: 'RectangleStackIcon' },
+                  { value: 'split', label: 'Split Screen', description: 'Content on one side, image/visual on the other', icon: 'ViewColumnsIcon' },
+                  { value: 'fullscreen', label: 'Fullscreen', description: 'Full viewport hero with background image overlay', icon: 'Square3Stack3DIcon' },
+                  { value: 'video', label: 'Video Background', description: 'Hero with video background for dynamic impact', icon: 'VideoCameraIcon' },
+                ].map((variant) => (
+                  <button
+                    key={variant.value}
+                    onClick={() => handleInputChange('heroVariant', variant.value)}
+                    className={`flex items-start gap-3 p-4 rounded-lg border-2 transition-all duration-250 ease-smooth ${
+                      formData.heroVariant === variant.value
+                        ? 'border-accent bg-accent/5'
+                        : 'border-border hover:border-accent/50'
+                    }`}
+                  >
+                    <div
+                      className={`flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-md ${
+                        formData.heroVariant === variant.value
+                          ? 'bg-accent text-white'
+                          : 'bg-muted text-secondary'
+                      }`}
+                    >
+                      <Icon name={variant.icon as any} size={20} />
+                    </div>
+                    <div className="flex-1 text-left">
+                      <span
+                        className={`block font-body text-sm font-medium mb-1 ${
+                          formData.heroVariant === variant.value ? 'text-accent' : 'text-primary'
+                        }`}
+                      >
+                        {variant.label}
+                      </span>
+                      <span className="block font-caption text-xs text-muted-foreground">
+                        {variant.description}
+                      </span>
+                    </div>
+                    {formData.heroVariant === variant.value && (
+                      <Icon name="CheckCircleIcon" size={20} className="text-accent flex-shrink-0" />
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </>
+        )}
+
+        {activeSection === 'sections' && (
+          <div className="space-y-4">
+            <div>
+              <h3 className="font-heading text-lg font-semibold text-primary mb-2">Section Visibility</h3>
+              <p className="font-body text-sm text-muted-foreground mb-6">
+                Toggle sections on/off to customize your landing page layout
+              </p>
+            </div>
+
+            <div className="space-y-3">
+              {[
+                { key: 'navbar', label: 'Navigation Bar', description: 'Top navigation menu with logo and links', icon: 'Bars3Icon' },
+                { key: 'hero', label: 'Hero Section', description: 'Main headline and call-to-action area', icon: 'RocketLaunchIcon' },
+                { key: 'services', label: 'Services Section', description: 'Showcase your service offerings', icon: 'BriefcaseIcon' },
+                { key: 'features', label: 'Features Section', description: 'Highlight key product features', icon: 'SparklesIcon' },
+                { key: 'pricing', label: 'Pricing Plans', description: 'Display pricing tiers and packages', icon: 'CurrencyDollarIcon' },
+                { key: 'howItWorks', label: 'How It Works', description: 'Step-by-step process explanation', icon: 'LightBulbIcon' },
+                { key: 'statistics', label: 'Statistics', description: 'Show impressive numbers and metrics', icon: 'ChartBarIcon' },
+                { key: 'testimonials', label: 'Testimonials', description: 'Customer reviews and social proof', icon: 'ChatBubbleLeftIcon' },
+                { key: 'faqs', label: 'FAQs', description: 'Frequently asked questions', icon: 'QuestionMarkCircleIcon' },
+                { key: 'contact', label: 'Contact Form', description: 'Get in touch section with form', icon: 'EnvelopeIcon' },
+                { key: 'cta', label: 'Call-to-Action', description: 'Final conversion section', icon: 'MegaphoneIcon' },
+              ].map((section) => (
+                <div
+                  key={section.key}
+                  className="flex items-start gap-4 p-4 rounded-lg border border-border hover:bg-muted/50 transition-colors duration-250 ease-smooth"
+                >
+                  <div
+                    className="flex-shrink-0 flex items-center justify-center w-10 h-10 rounded-md"
+                    style={{ backgroundColor: `${formData.primaryColor || '#F97316'}15` }}
+                  >
+                    <Icon
+                      name={section.icon as any}
+                      size={20}
+                      style={{ color: formData.primaryColor || '#F97316' }}
+                    />
+                  </div>
+                  <div className="flex-1">
+                    <div className="flex items-center gap-2 mb-1">
+                      <span className="font-body text-sm font-medium text-primary">
+                        {section.label}
+                      </span>
+                      {!formData.enabledSections[section.key as keyof typeof formData.enabledSections] && (
+                        <span className="px-2 py-0.5 rounded-full bg-muted text-muted-foreground font-caption text-xs">
+                          Hidden
+                        </span>
+                      )}
+                    </div>
+                    <p className="font-caption text-xs text-muted-foreground">
+                      {section.description}
+                    </p>
+                  </div>
+                  <label className="relative inline-flex items-center cursor-pointer">
+                    <input
+                      type="checkbox"
+                      checked={formData.enabledSections[section.key as keyof typeof formData.enabledSections]}
+                      onChange={(e) => {
+                        handleInputChange('enabledSections', {
+                          ...formData.enabledSections,
+                          [section.key]: e.target.checked,
+                        });
+                      }}
+                      className="sr-only peer"
+                    />
+                    <div
+                      className="w-11 h-6 bg-muted rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:rounded-full after:h-5 after:w-5 after:transition-all"
+                      style={{
+                        backgroundColor: formData.enabledSections[section.key as keyof typeof formData.enabledSections]
+                          ? formData.primaryColor || '#F97316'
+                          : undefined,
+                      }}
+                    ></div>
+                  </label>
+                </div>
+              ))}
+            </div>
+
+            <div className="p-4 bg-accent/5 border border-accent/20 rounded-lg">
+              <div className="flex gap-3">
+                <Icon name="InformationCircleIcon" size={20} className="text-accent flex-shrink-0 mt-0.5" />
+                <div className="space-y-1">
+                  <p className="font-body text-sm text-primary font-medium">Layout Tips:</p>
+                  <ul className="font-caption text-xs text-muted-foreground space-y-1 list-disc list-inside">
+                    <li>Enable at least navbar and hero for a complete landing page</li>
+                    <li>Services and features sections work great together</li>
+                    <li>Add testimonials for social proof and credibility</li>
+                    <li>Include contact form to capture leads effectively</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
         )}
 
         {activeSection === 'services' && (

@@ -56,6 +56,8 @@ export interface FormData {
   primaryColor: string;
   ctaButtonText: string;
   selectedTemplate: string;
+  navbarVariant: 'classic' | 'centered' | 'minimal' | 'sidebar';
+  heroVariant: 'centered' | 'split' | 'fullscreen' | 'video';
   services: ServiceItem[];
   features: string[];
   pricing: PricingItem[];
@@ -68,6 +70,19 @@ export interface FormData {
   logoUrl: string;
   fontSize: 'small' | 'medium' | 'large' | 'extra-large';
   fontFamily: 'inter' | 'roboto' | 'poppins' | 'montserrat' | 'playfair' | 'lato';
+  enabledSections: {
+    navbar: boolean;
+    hero: boolean;
+    services: boolean;
+    features: boolean;
+    pricing: boolean;
+    howItWorks: boolean;
+    statistics: boolean;
+    testimonials: boolean;
+    faqs: boolean;
+    contact: boolean;
+    cta: boolean;
+  };
 }
 
 const LandingPageBuilderInteractive = () => {
@@ -225,6 +240,21 @@ const LandingPageBuilderInteractive = () => {
     logoUrl: '',
     fontSize: 'medium',
     fontFamily: 'inter',
+    navbarVariant: 'classic',
+    heroVariant: 'centered',
+    enabledSections: {
+      navbar: true,
+      hero: true,
+      services: true,
+      features: true,
+      pricing: true,
+      howItWorks: true,
+      statistics: true,
+      testimonials: true,
+      faqs: true,
+      contact: true,
+      cta: true,
+    },
   });
   const [showSuccessMessage, setShowSuccessMessage] = useState(false);
   const [successMessage, setSuccessMessage] = useState('');

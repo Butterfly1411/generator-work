@@ -69,10 +69,135 @@ const MinimalTemplate = ({ formData }: TemplateProps) => {
   const fontSizes = getFontSizeClasses();
   const fontFamily = getFontFamily();
 
-  return (
-    <div className={`bg-white ${fontFamily}`}>
-      {/* Hero Section - Minimal & Professional */}
-      <section className="py-20 sm:py-24 md:py-32 lg:py-40 px-4 sm:px-6 lg:px-8">
+  const renderNavbar = () => {
+    if (!formData.enabledSections?.navbar) return null;
+
+    const navLinks = ['Features', 'Pricing', 'About', 'Contact'];
+
+    switch (formData.navbarVariant) {
+      case 'centered':
+        return (
+          <nav className="sticky top-0 z-50 bg-white border-b border-gray-100">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex flex-col items-center py-6 gap-6">
+                {formData.logoUrl && (
+                  <img
+                    src={formData.logoUrl}
+                    alt={`${formData.companyName || 'Company'} logo`}
+                    className="h-8 w-auto object-contain"
+                  />
+                )}
+                <div className="flex items-center gap-8">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link}
+                      href={`#${link.toLowerCase()}`}
+                      className="font-body text-sm text-gray-600 hover:text-gray-900 transition-colors"
+                    >
+                      {link}
+                    </a>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </nav>
+        );
+
+      case 'minimal':
+        return (
+          <nav className="sticky top-0 z-50 bg-white">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+              <div className="flex items-center justify-between">
+                {formData.logoUrl && (
+                  <img
+                    src={formData.logoUrl}
+                    alt={`${formData.companyName || 'Company'} logo`}
+                    className="h-6 w-auto object-contain"
+                  />
+                )}
+                <a
+                  href="#contact"
+                  className="font-body text-sm text-gray-600 hover:text-gray-900 transition-colors underline underline-offset-4"
+                >
+                  {formData.ctaButtonText || 'Get Started'}
+                </a>
+              </div>
+            </div>
+          </nav>
+        );
+
+      case 'sidebar':
+        return (
+          <>
+            <div className="hidden lg:block fixed left-0 top-0 h-screen w-56 bg-gray-50 border-r border-gray-100 z-50 overflow-y-auto">
+              <div className="p-8 space-y-12">
+                {formData.logoUrl && (
+                  <img
+                    src={formData.logoUrl}
+                    alt={`${formData.companyName || 'Company'} logo`}
+                    className="h-8 w-auto object-contain"
+                  />
+                )}
+                <nav className="space-y-6">
+                  {navLinks.map((link) => (
+                    <a
+                      key={link}
+                      href={`#${link.toLowerCase()}`}
+                      className="block font-body text-sm text-gray-600 hover:text-gray-900 transition-colors"
+                    >
+                      {link}
+                    </a>
+                  ))}
+                </nav>
+              </div>
+            </div>
+            <div className="lg:pl-56">{/* Content wrapper */}</div>
+          </>
+        );
+
+      default: // classic
+        return (
+          <nav className="sticky top-0 z-50 bg-white border-b border-gray-100">
+            <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="flex items-center justify-between h-20">
+                <div className="flex items-center gap-12">
+                  {formData.logoUrl && (
+                    <img
+                      src={formData.logoUrl}
+                      alt={`${formData.companyName || 'Company'} logo`}
+                      className="h-8 w-auto object-contain"
+                    />
+                  )}
+                  <div className="hidden md:flex items-center gap-8">
+                    {navLinks.map((link) => (
+                      <a
+                        key={link}
+                        href={`#${link.toLowerCase()}`}
+                        className="font-body text-sm text-gray-600 hover:text-gray-900 transition-colors"
+                      >
+                        {link}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+                <a
+                  href="#contact"
+                  className="font-body text-sm text-gray-600 hover:text-gray-900 transition-colors underline underline-offset-4"
+                >
+                  {formData.ctaButtonText || 'Get Started'}
+                </a>
+              </div>
+            </div>
+          </nav>
+        );
+    }
+  };
+
+  const renderHero = () => {
+    if (!formData.enabledSections?.hero) return null;
+
+    return (
+      <section className="py-24 sm:py-32 md:py-40 px-4 sm:px-6 lg:px-8">
         <div className="max-w-4xl mx-auto text-center">
           {formData.logoUrl && (
             <div className="mb-8 sm:mb-10 flex justify-center">
@@ -101,14 +226,16 @@ const MinimalTemplate = ({ formData }: TemplateProps) => {
           </button>
         </div>
       </section>
+    );
+  };
 
-      {/* Divider */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="h-px bg-border"></div>
-      </div>
-
-      {/* Services Section - Minimal Grid with improved spacing */}
-      {formData.services?.length > 0 && (
+  return (
+    <div className={`bg-white ${fontFamily}`}>
+      {renderNavbar()}
+      {renderHero()}
+      
+      {/* Wrap all sections with visibility checks */}
+      {formData.enabledSections?.services && formData.services?.length > 0 && (
         <section className="py-20 sm:py-24 md:py-28 lg:py-32 px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <h2 className={`font-heading ${fontSizes.heading} font-light text-primary text-center mb-16 sm:mb-20 md:mb-24 lg:mb-28 tracking-tight`}>
@@ -150,7 +277,7 @@ const MinimalTemplate = ({ formData }: TemplateProps) => {
       </div>
 
       {/* Features Section - Simple List */}
-      {formData.features?.length > 0 && (
+      {formData.enabledSections?.features && formData.features?.length > 0 && (
         <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 lg:px-8">
           <div className="max-w-4xl mx-auto">
             <h2 className={`font-heading ${fontSizes.heading} font-light text-primary text-center mb-12 sm:mb-16 lg:mb-20 tracking-tight`}>
@@ -182,7 +309,7 @@ const MinimalTemplate = ({ formData }: TemplateProps) => {
       </div>
 
       {/* How It Works Section */}
-      {formData.howItWorks?.length > 0 && (
+      {formData.enabledSections?.howItWorks && formData.howItWorks?.length > 0 && (
         <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-white">
           <div className="max-w-6xl mx-auto">
             <h2 className={`font-heading ${fontSizes.heading} font-light text-primary text-center mb-3 sm:mb-4 md:mb-5`}>
@@ -225,7 +352,7 @@ const MinimalTemplate = ({ formData }: TemplateProps) => {
       </div>
 
       {/* Statistics Section */}
-      {formData.statistics?.length > 0 && (
+      {formData.enabledSections?.statistics && formData.statistics?.length > 0 && (
         <section className="py-12 sm:py-16 md:py-20 px-4 sm:px-6 lg:px-8 border-y border-border">
           <div className="max-w-6xl mx-auto">
             <h2 className={`font-heading ${fontSizes.heading} font-light text-primary text-center mb-8 sm:mb-12 lg:mb-16`}>
@@ -256,7 +383,7 @@ const MinimalTemplate = ({ formData }: TemplateProps) => {
       </div>
 
       {/* Pricing Section with improved mobile responsiveness */}
-      {formData.pricing?.length > 0 && (
+      {formData.enabledSections?.pricing && formData.pricing?.length > 0 && (
         <section className="py-20 sm:py-24 md:py-28 lg:py-32 px-4 sm:px-6 lg:px-8">
           <div className="max-w-6xl mx-auto">
             <h2 className={`font-heading ${fontSizes.heading} font-light text-primary text-center mb-16 sm:mb-20 md:mb-24 lg:mb-28 tracking-tight`}>
@@ -340,7 +467,7 @@ const MinimalTemplate = ({ formData }: TemplateProps) => {
       </div>
 
       {/* Testimonials Section */}
-      {formData.testimonials?.length > 0 && (
+      {formData.enabledSections?.testimonials && formData.testimonials?.length > 0 && (
         <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 bg-white">
           <div className="max-w-6xl mx-auto">
             <h2 className={`font-heading ${fontSizes.heading} font-light text-primary text-center mb-3 sm:mb-4 md:mb-5`}>
@@ -389,7 +516,7 @@ const MinimalTemplate = ({ formData }: TemplateProps) => {
       </div>
 
       {/* FAQ Section */}
-      {formData.faqs?.length > 0 && (
+      {formData.enabledSections?.faqs && formData.faqs?.length > 0 && (
         <section className="py-16 sm:py-20 md:py-24 lg:py-28 px-4 sm:px-6 lg:px-8 border-t border-border">
           <div className="max-w-4xl mx-auto">
             <h2 className={`font-heading ${fontSizes.heading} font-light text-primary text-center mb-3 sm:mb-4 md:mb-5`}>
