@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import '@/styles/index.css';
 import '@/styles/tailwind.css';
@@ -6,13 +6,18 @@ import ErrorBoundary from '@/components/ErrorBoundary';
 
 const inter = Inter({ subsets: ['latin'] });
 
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 5,
+  themeColor: '#3b82f6',
+};
+
 export const metadata: Metadata = {
   title: process.env.NEXT_PUBLIC_APP_NAME || 'Landing Page Generator',
   description: 'Create stunning landing pages with AI-powered tools',
   keywords: 'landing page, website builder, AI, web design',
   authors: [{ name: 'Landing Page Generator Team' }],
-  viewport: 'width=device-width, initial-scale=1, maximum-scale=5',
-  themeColor: '#3b82f6',
   manifest: '/manifest.json',
   openGraph: {
     type: 'website',

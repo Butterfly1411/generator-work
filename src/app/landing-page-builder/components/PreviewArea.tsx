@@ -42,6 +42,15 @@ const PreviewArea = ({ formData }: PreviewAreaProps) => {
     };
   }, [isFullScreen]);
 
+  // Auto-adjust scale when entering/exiting fullscreen
+  useEffect(() => {
+    if (isFullScreen) {
+      setPreviewScale(1.0); // Set to 100% in fullscreen
+    } else {
+      setPreviewScale(0.8); // Reset to 80% when exiting fullscreen
+    }
+  }, [isFullScreen]);
+
   const getDeviceWidth = () => {
     switch (previewDevice) {
       case 'mobile':
@@ -101,7 +110,7 @@ const PreviewArea = ({ formData }: PreviewAreaProps) => {
   }
 
   const previewContent = (
-    <div className={`h-full ${isFullScreen ? 'fixed inset-0 z-50' : ''} bg-muted rounded-lg border border-border overflow-hidden flex flex-col`}>
+    <div className={`h-full ${isFullScreen ? 'fixed inset-0 z-50' : ''} bg-muted rounded-lg border border-border flex flex-col`}>
       {/* Preview Header */}
       <div className="p-4 bg-card border-b border-border">
         <div className="flex items-center justify-between mb-3">
@@ -266,7 +275,7 @@ const PreviewArea = ({ formData }: PreviewAreaProps) => {
       </div>
 
       {/* Preview Content */}
-      <div className={`flex-1 overflow-auto p-6 ${getBackgroundStyle()} relative`}>
+      <div className={`flex-1 overflow-y-auto overflow-x-hidden ${isFullScreen ? 'p-2' : 'p-6'} ${getBackgroundStyle()} relative`}>
         {/* Grid Overlay */}
         {showGrid && (
           <div
@@ -309,15 +318,15 @@ const PreviewArea = ({ formData }: PreviewAreaProps) => {
         )}
 
         <div
-          className={`mx-auto transition-all duration-250 ease-smooth ${showRulers ? 'ml-6 mt-6' : ''}`}
+          className={`mx-auto transition-all duration-250 ease-smooth ${showRulers ? 'ml-6 mt-6' : ''} ${isFullScreen ? 'w-full min-h-full' : ''}`}
           style={{
-            transform: `scale(${previewScale})`,
+            transform: isFullScreen ? 'none' : `scale(${previewScale})`,
             transformOrigin: 'top center',
-            width: getDeviceWidth(),
-            maxWidth: previewDevice === 'desktop' ? '1400px' : getDeviceWidth(),
+            width: isFullScreen ? '100%' : getDeviceWidth(),
+            maxWidth: isFullScreen ? 'none' : (previewDevice === 'desktop' ? '1400px' : getDeviceWidth()),
           }}
         >
-          <div className="bg-white shadow-warm-lg rounded-lg overflow-hidden">
+          <div className={`bg-white ${isFullScreen ? 'shadow-none min-h-full' : 'shadow-warm-lg rounded-lg'} overflow-y-auto overflow-x-hidden`}>
             {getTemplateComponent()}
           </div>
         </div>
